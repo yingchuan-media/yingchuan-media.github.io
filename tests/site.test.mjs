@@ -12,20 +12,83 @@ test("The homepage has no opening overlay, replay control or startup scripts", (
   assert.doesNotMatch(html, /id="startup"|data-replay-startup|src="startup(?:-timing)?\.js/);
 });
 
+function beforePaint({ value, hash = "", type = "navigate", state = { visit: 1 } } = {}) {
+  const dataset = { theme: "system" };
+  const location = new URL("https://yingchuan.test/?from=share" + hash);
+  const history = {
+    state,
+    scrollRestoration: "auto",
+    replaceState(state, title, url) {
+      this.state = state;
+      if (url !== undefined) location.href = new URL(url, location);
+    },
+  };
+  const window = new EventTarget();
+  window.scrollY = 0;
+  window.scrollTo = ({ top }) => (window.scrollY = top);
+  runInNewContext(read("theme.js"), {
+    document: { documentElement: { dataset } },
+    localStorage: { getItem: (key) => (key === "yingchuan-site-theme" ? value : null) },
+    performance: { getEntriesByType: () => [{ type }] },
+    requestAnimationFrame: (callback) => callback(),
+    window,
+    location,
+    history,
+  });
+  return { dataset, location, history, window };
+}
+
 test("The theme menu matches saved preferences and falls back to the system", () => {
   const options = [...html.matchAll(/role="menuitemradio"\s+data-value="([^"]+)"/g)];
   assert.deepEqual(
     options.map(([, value]) => value),
     ["system", "light", "dark"],
   );
-  const init = read("theme.js");
   for (const value of ["system", "light", "dark", "invalid", null]) {
-    const dataset = { theme: "system" };
-    runInNewContext(init, {
-      document: { documentElement: { dataset } },
-      localStorage: { getItem: (key) => (key === "yingchuan-site-theme" ? value : null) },
-    });
+    const { dataset } = beforePaint({ value });
     assert.equal(dataset.theme, ["light", "dark"].includes(value) ? value : "system");
+  }
+});
+
+test("Opening or refreshing the showcase starts at the hero without stealing in-page navigation", () => {
+  for (const type of ["navigate", "reload"]) {
+    for (const hash of ["", "#features"]) {
+      const { location, history, window } = beforePaint({ type, hash });
+      assert.equal(location.hash, "");
+      assert.equal(location.search, "?from=share");
+      assert.equal(history.state.visit, 1);
+      assert.equal(history.scrollRestoration, "manual");
+      window.dispatchEvent(new Event("pageshow"));
+      assert.equal(history.scrollRestoration, "auto");
+      location.hash = "#features";
+      window.dispatchEvent(new Event("hashchange"));
+      assert.equal(location.hash, "#features");
+      window.dispatchEvent(new Event("pagehide"));
+      assert.equal(history.scrollRestoration, "manual");
+    }
+  }
+  for (const hash of ["#experience", "#market", "#download", "#faq"]) {
+    const { location, history, window } = beforePaint({ hash });
+    window.dispatchEvent(new Event("pagehide"));
+    assert.equal(location.hash, hash);
+    assert.equal(history.scrollRestoration, "auto");
+  }
+});
+
+test("Only Back and Forward restore a previous reading position", () => {
+  for (const hash of ["", "#features"]) {
+    const page = beforePaint();
+    page.location.hash = hash;
+    page.window.scrollY = 1450;
+    page.window.dispatchEvent(new Event("pagehide"));
+    const { state } = page.history;
+    assert.equal(state.visit, 1);
+    for (const type of ["navigate", "reload", "back_forward"]) {
+      const { location, window } = beforePaint({ type, hash, state });
+      window.dispatchEvent(new Event("pageshow"));
+      assert.equal(window.scrollY, type === "back_forward" ? 1450 : 0);
+      assert.equal(location.hash, type === "back_forward" ? hash : "");
+    }
   }
 });
 

@@ -4,6 +4,9 @@
   if (!viewer.showModal) return;
 
   const frame = viewer.querySelector(".viewer-frame");
+  const shade = viewer.querySelector(".viewer-shade");
+  const tools = viewer.querySelector(".viewer-tools");
+  const footer = viewer.querySelector(".viewer-caption");
   const caption = viewer.querySelector('[role="status"]');
   const choices = [...viewer.querySelectorAll("[data-view]")];
   const bar = document.querySelector(".device-bar");
@@ -37,7 +40,8 @@
 
   let enabled = !reduced.matches && !navigator.connection?.saveData;
   let visible = false;
-  let active, opener, restorePanel, entry;
+  let active, opener, restorePanel;
+  const effects = [];
 
   // Only the three silent clips are allowed to start automatically. Keep the
   // poster in place if a browser refuses autoplay or cannot decode a video.
@@ -52,7 +56,12 @@
     backgroundToggle.hidden = !active || active === monitor || !!active.video.error;
   }
   function wanted(screen) {
-    return enabled && !document.hidden && (active ? active === screen : visible);
+    return (
+      enabled &&
+      !document.hidden &&
+      viewer.dataset.motion !== "closing" &&
+      (active ? active === screen : visible)
+    );
   }
   function load(video) {
     if (!video.hasAttribute("src")) video.src = video.dataset.src;
@@ -133,7 +142,7 @@
     return () => spacer.replaceWith(panel);
   }
   function release() {
-    entry?.cancel();
+    stopMotion();
     if (!active) return;
     const { video, surface } = active;
     video.pause();
@@ -147,25 +156,132 @@
     frame.replaceChildren();
     active = null;
   }
-  function animateFrame(from, direction) {
-    if (reduced.matches || !frame.animate) return;
+  function stopMotion() {
+    for (const effect of effects) {
+      effect.onfinish = null;
+      effect.cancel();
+    }
+    effects.length = 0;
+    delete viewer.dataset.motion;
+  }
+  function finishOpen() {
+    stopMotion();
+    // Keep native playback controls at their final size, clear of the small previews.
+    if (active === monitor) monitor.video.controls = true;
+  }
+
+  // Use the existing cover as the book's heading. Only its crop changes,
+  // so there is no second copy of the artwork during the page reveal.
+  function revealPage(motion) {
+    const art = reader.querySelector(".book-art");
+    const wide = getComputedStyle(reader).flexDirection === "row";
+    const dimension = wide ? "width" : "height";
+    const axis = wide ? "X" : "Y";
+    const extent = wide ? frame.clientWidth : frame.clientHeight;
+    const heading = wide ? art.clientWidth : art.clientHeight;
+    const scroll = frame.scrollTop;
+    for (const layer of art.children) {
+      const start = { [dimension]: extent + "px", transform: `translateY(${scroll}px)` };
+      motion(layer, [
+        start,
+        { ...start, offset: 0.15 },
+        { [dimension]: heading + "px", transform: "none" },
+      ]);
+    }
+    const distance = extent - heading + (wide ? 0 : scroll);
+    const hidden = { transform: `translate${axis}(${distance}px)` };
+    motion(reader.querySelector(".page"), [
+      hidden,
+      { ...hidden, offset: 0.15 },
+      { transform: "none" },
+    ]);
+  }
+
+  function animateFrame(from, direction = 0, closing = false) {
+    if (reduced.matches || !frame.animate || document.hidden) {
+      if (closing) finishClose();
+      else finishOpen();
+      return;
+    }
+    if (direction) {
+      const slide = frame.animate(
+        [
+          { opacity: 0, transform: `translateX(${direction * 2}rem) scale(.975)` },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 330, easing: "cubic-bezier(.22, 1, .36, 1)" },
+      );
+      effects.push(slide);
+      slide.onfinish = finishOpen;
+      return;
+    }
+
+    // Measure in viewport coordinates. Animate a single, fully visible picture
+    // between the real screen and its expanded position, under independent controls.
+    viewer.dataset.motion = closing ? "closing" : "opening";
     const to = frame.getBoundingClientRect();
     const dx = from.left - to.left + (from.width - to.width) / 2;
     const dy = from.top - to.top + (from.height - to.height) / 2;
-    const transform = direction
-      ? `translateX(${direction * 2}rem) scale(.975)`
-      : `translate(${dx}px,${dy}px) scale(${Math.min(from.width / to.width, from.height / to.height)})`;
-    entry = frame.animate(
-      [
-        { opacity: 0.25, transform },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: direction ? 330 : 480, easing: "cubic-bezier(.22, 1, .36, 1)" },
-    );
+    const x = from.width / to.width;
+    const y = from.height / to.height;
+    const move = `translate(${dx}px,${dy}px)`;
+    const small = { transform: `${move} scale(${x},${y})` };
+    const full = { transform: "none" };
+    // The film keeps its aspect ratio. Only the book and music player need
+    // animated cropping as their layout changes between portrait and landscape.
+    if (active !== monitor) {
+      const scale = Math.max(x, y);
+      small.transform = `${move} scale(${scale})`;
+      small.clipPath = `inset(${50 * (1 - y / scale)}% ${50 * (1 - x / scale)}% round 1rem)`;
+      full.clipPath = "inset(0% 0% round 1rem)";
+    }
+    const motion = (node, frames, easing = "ease-in-out") => {
+      const effect = node.animate(frames, {
+        duration: closing ? 500 : 660,
+        direction: closing ? "reverse" : "normal",
+        easing,
+        fill: "both",
+      });
+      effects.push(effect);
+      return effect;
+    };
+    const travel = motion(frame, [small, full], "cubic-bezier(.36, .05, .24, 1)");
+    motion(shade, [{ opacity: 0 }, { opacity: 1, offset: 0.72 }, { opacity: 1 }], "ease-out");
+    for (const [node, offset] of [
+      [tools, -16],
+      [footer, 16],
+    ]) {
+      const hidden = { opacity: 0, transform: `translateY(${offset}px)` };
+      motion(node, [hidden, { ...hidden, offset: 0.48 }, { opacity: 1, transform: "none" }]);
+    }
+    if (active.name === "phone") revealPage(motion);
+    if (active.name === "tablet") {
+      for (const [selector, offset] of [
+        [".record", 0.15],
+        [".track", 0.32],
+      ]) {
+        const hidden = { opacity: 0, transform: "translateY(1.5rem) scale(.94)" };
+        motion(music.querySelector(selector), [
+          hidden,
+          { ...hidden, offset },
+          { opacity: 1, transform: "none" },
+        ]);
+      }
+    }
+    travel.onfinish = () => {
+      if (viewer.dataset.motion === "closing") finishClose();
+      else finishOpen();
+    };
   }
   function select(screen) {
+    if (viewer.dataset.motion === "closing") return;
     if (active === screen && viewer.open) return;
-    const from = screen.surface.getBoundingClientRect();
+    if (!viewer.open)
+      viewer.toggleAttribute(
+        "data-gutter",
+        window.innerWidth > document.documentElement.clientWidth,
+      );
+    const from = screen.image.getBoundingClientRect();
     const direction = active ? Math.sign(screens.indexOf(screen) - screens.indexOf(active)) : 0;
     release();
     active = screen;
@@ -176,7 +292,6 @@
       option.setAttribute("aria-pressed", String(option.dataset.view === name));
     }
     if (screen === monitor) {
-      video.controls = true;
       video.removeAttribute("aria-hidden");
       video.setAttribute("aria-label", captions.monitor);
       video.poster = image.src;
@@ -217,19 +332,42 @@
     screen.button.disabled = false;
     choices[i].addEventListener("click", () => select(screen));
   });
-  viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
+  function finishClose() {
+    if (!active) return;
+    if (viewer.open) viewer.close();
+    release();
+    update();
+    opener?.focus({ preventScroll: true });
+  }
+  function dismiss() {
+    if (!active || viewer.dataset.motion === "closing") return;
+    audio.pause();
+    active.video.pause();
+    active.video.controls = false;
+    // A quick second tap should retrace the motion from its current frame.
+    if (viewer.dataset.motion === "opening") {
+      if (!effects[0].currentTime) return finishClose();
+      viewer.dataset.motion = "closing";
+      for (const effect of effects) effect.reverse();
+      return;
+    }
+    stopMotion();
+    animateFrame(active.image.getBoundingClientRect(), 0, true);
+  }
+  viewer.querySelector(".viewer-close").addEventListener("click", dismiss);
+  viewer.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    dismiss();
+  });
   viewer.addEventListener("click", (event) => {
     if (
       event.target === viewer ||
       event.target.matches(".viewer-stage,.viewer-tools,.viewer-caption")
     )
-      viewer.close();
+      dismiss();
   });
   viewer.addEventListener("close", () => {
-    if (viewer.open) return;
-    release();
-    update();
-    opener?.focus({ preventScroll: true });
+    if (!viewer.open) finishClose();
   });
 
   const [previous, next] = pager.querySelectorAll("button");
@@ -239,7 +377,19 @@
   });
   // The focused size or page button may just have disabled itself at a limit.
   document.addEventListener("keydown", (event) => {
-    if (!viewer.open || active?.name !== "phone" || event.altKey || event.ctrlKey || event.metaKey)
+    if (!viewer.open || document.fullscreenElement) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      dismiss();
+      return;
+    }
+    if (
+      viewer.dataset.motion === "closing" ||
+      active?.name !== "phone" ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey
+    )
       return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
@@ -274,13 +424,15 @@
 
   reduced.addEventListener("change", () => {
     if (!reduced.matches) return;
-    entry?.cancel();
     enabled = false;
+    if (viewer.dataset.motion === "closing") return finishClose();
+    finishOpen();
     update();
   });
   // A manual pause in the enlarged film must survive a switch to another tab.
   let resumeFilm = false;
   document.addEventListener("visibilitychange", () => {
+    if (document.hidden && viewer.dataset.motion === "closing") return finishClose();
     if (active === monitor) {
       if (document.hidden) resumeFilm = !monitor.video.paused;
       else if (!resumeFilm) return;

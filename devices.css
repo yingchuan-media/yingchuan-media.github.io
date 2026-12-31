@@ -11,7 +11,6 @@
   position: absolute;
   inset: 0 0 -1%;
   background: radial-gradient(ellipse at 50% 70%, #41baab24, transparent 72%);
-  filter: blur(20px);
   z-index: -1;
 }
 .devices::after {
@@ -30,8 +29,9 @@
   cursor: zoom-in;
   position: absolute;
   background: linear-gradient(135deg, #809093, #242a2e 16%, #243c42 86%, #94adae);
+  /* Blurring the inset highlight repaints the entire screen in WebKit. */
   box-shadow:
-    0 1px 1px #f5fff840 inset,
+    0 1px #f5fff840 inset,
     0 20px 48px #00181930;
   padding: 0.28%;
 }
@@ -61,7 +61,7 @@
   bottom: 0;
   border-radius: 6.3%/5%;
   box-shadow:
-    0 1px 1px #ddffff50 inset,
+    0 1px #ddffff50 inset,
     8px 8px 40px #02101565;
 }
 .tablet {
@@ -342,9 +342,6 @@
   .film-line.advancing::after {
     transition: transform 0.25s linear;
   }
-  .device-viewer[open] {
-    animation: fade-backdrop 0.28s ease;
-  }
 }
 @keyframes beat {
   from {
@@ -358,7 +355,7 @@
   .device:enabled:hover {
     translate: 0 -2%;
     box-shadow:
-      0 1px 1px #ddffff50 inset,
+      0 1px #ddffff50 inset,
       0 1.75rem 3.5rem #00181966;
   }
   .device-screen::after {
@@ -497,7 +494,11 @@
 html:has(.device-viewer[open]) {
   overflow: hidden;
 }
+html:has(.device-viewer[open][data-gutter]) {
+  scrollbar-gutter: stable;
+}
 .device-viewer {
+  --shade: #030f14eb;
   position: fixed;
   inset: 0;
   margin: 0;
@@ -508,7 +509,7 @@ html:has(.device-viewer[open]) {
   height: 100dvh;
   max-width: none;
   max-height: none;
-  background: #030f14eb;
+  background: var(--shade);
   border: 0;
   color: var(--film-ink);
   overscroll-behavior: contain;
@@ -520,7 +521,36 @@ html:has(.device-viewer[open]) {
 }
 .device-viewer::backdrop {
   background: transparent;
-  backdrop-filter: blur(10px);
+}
+/* Fade only the shade, so the travelling picture is visible from the first frame. */
+.device-viewer[data-motion] {
+  overflow: clip;
+  background: transparent;
+}
+.viewer-shade {
+  display: none;
+}
+.device-viewer[data-motion] .viewer-shade {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--shade);
+  pointer-events: none;
+}
+.device-viewer[data-motion="closing"] > * {
+  pointer-events: none;
+}
+.device-viewer[data-motion] .viewer-frame {
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #ffffff40;
+}
+.device-viewer[data-motion] .book-art {
+  z-index: 2;
+  pointer-events: none;
+}
+.device-viewer[data-motion] .page {
+  background: var(--surface);
 }
 .viewer-tools {
   display: grid;

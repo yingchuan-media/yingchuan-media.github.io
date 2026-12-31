@@ -48,14 +48,14 @@
       crossorigin
     />
     <link rel="stylesheet" href="styles.css?v=devices" />
-    <link rel="stylesheet" href="devices.css?v=fit" />
+    <link rel="stylesheet" href="devices.css?v=zoom" />
     <link rel="stylesheet" href="market.css?v=market" />
     <link rel="stylesheet" href="motion.css?v=market" />
-    <script src="theme.js?v=river"></script>
+    <script src="theme.js?v=zoom"></script>
     <script defer src="site.js?v=market"></script>
     <script defer src="releases.js?v=river"></script>
     <script defer src="motion.js?v=market"></script>
-    <script defer src="devices.js?v=devices"></script>
+    <script defer src="devices.js?v=zoom"></script>
     <script type="module" src="market.js?v=market"></script>
   </head>
   <body>
@@ -580,6 +580,7 @@
               </button>
             </div>
             <dialog class="device-viewer" aria-label="三端互动体验">
+              <div class="viewer-shade" aria-hidden="true"></div>
               <div class="viewer-tools">
                 <div class="viewer-choices" role="group" aria-label="选择设备">
                   <button type="button" data-view="monitor" aria-pressed="false">
