@@ -42,18 +42,20 @@
     />
     <link
       rel="preload"
-      href="assets/yingchuan-sans.woff2?v=market"
+      href="assets/yingchuan-sans.woff2?v=devices"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=market" />
+    <link rel="stylesheet" href="styles.css?v=devices" />
+    <link rel="stylesheet" href="devices.css?v=devices" />
     <link rel="stylesheet" href="market.css?v=market" />
     <link rel="stylesheet" href="motion.css?v=market" />
     <script src="theme.js?v=river"></script>
     <script defer src="site.js?v=market"></script>
     <script defer src="releases.js?v=river"></script>
     <script defer src="motion.js?v=market"></script>
+    <script defer src="devices.js?v=devices"></script>
     <script type="module" src="market.js?v=market"></script>
   </head>
   <body>
@@ -447,39 +449,175 @@
           <div class="wrap">
             <div class="feature-intro">
               <h2 id="features-title">从大屏到掌心，<br />继续喜欢的故事。</h2>
-              <p>用电脑整理片库，在电视上选集，用手机读完昨天的章节。</p>
+              <p>在电脑上看一场日落，用平板听一首曲子，在手机上翻几页书。</p>
             </div>
-            <div class="devices" aria-hidden="true">
-              <div class="monitor">
-                <div>
+
+            <div class="devices" role="group" aria-label="三端互动预览">
+              <button
+                type="button"
+                class="device monitor"
+                data-device="monitor"
+                aria-haspopup="dialog"
+                aria-label="放大电脑画面，观看江上行舟"
+                disabled
+              >
+                <span class="device-screen" aria-hidden="true">
                   <img
                     loading="lazy"
                     alt=""
-                    src="assets/river-poster.webp"
-                    width="1280"
-                    height="720"
+                    src="assets/river.webp?v=flow"
+                    width="2560"
+                    height="1440"
                   />
-                </div>
-              </div>
-              <div class="tablet">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="assets/night-small.webp?v=flow"
-                  width="982"
-                  height="892"
-                />
-              </div>
-              <div class="phone">
-                <img
-                  loading="lazy"
-                  alt=""
-                  src="assets/autumn-small.webp?v=flow"
-                  width="982"
-                  height="892"
-                />
-              </div>
+                  <video
+                    muted
+                    playsinline
+                    loop
+                    preload="none"
+                    disablepictureinpicture
+                    data-src="assets/screens/river.mp4"
+                    data-large="assets/screens/river-4k.mp4"
+                    aria-hidden="true"
+                  ></video>
+                  <span class="mini-film"
+                    ><svg class="icon" aria-hidden="true" width="24" height="24">
+                      <use href="assets/icons.svg?v=market#movie"></use></svg
+                    >江上行舟</span
+                  >
+                  <span class="mini-timeline"
+                    ><span class="film-current">0:00</span><span class="film-line"></span
+                    ><span>0:16</span></span
+                  >
+                  <span class="device-expand"
+                    ><svg class="icon" aria-hidden="true" width="24" height="24">
+                      <use href="assets/icons.svg?v=market#arrow-up-right"></use></svg
+                  ></span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="device tablet"
+                data-device="tablet"
+                aria-haspopup="dialog"
+                aria-label="放大平板画面，试听极光来信"
+                disabled
+              >
+                <span class="device-screen" aria-hidden="true">
+                  <img
+                    loading="lazy"
+                    alt=""
+                    src="assets/night-small.webp?v=flow"
+                    width="982"
+                    height="892"
+                  />
+                  <video
+                    muted
+                    playsinline
+                    loop
+                    preload="none"
+                    disablepictureinpicture
+                    data-src="assets/screens/night.mp4"
+                    aria-hidden="true"
+                  ></video>
+                  <span class="mini-album"
+                    ><span class="mini-record"></span><span class="mini-title">极光来信</span
+                    ><span class="mini-beats"><i></i><i></i><i></i><i></i><i></i></span
+                  ></span>
+                  <span class="device-expand"
+                    ><svg class="icon" aria-hidden="true" width="24" height="24">
+                      <use href="assets/icons.svg?v=market#arrow-up-right"></use></svg
+                  ></span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="device phone"
+                data-device="phone"
+                aria-haspopup="dialog"
+                aria-label="放大手机画面，阅读秋山小记"
+                disabled
+              >
+                <span class="device-screen" aria-hidden="true">
+                  <img
+                    loading="lazy"
+                    alt=""
+                    src="assets/autumn-small.webp?v=flow"
+                    width="982"
+                    height="892"
+                  />
+                  <video
+                    muted
+                    playsinline
+                    loop
+                    preload="none"
+                    disablepictureinpicture
+                    data-src="assets/screens/autumn.mp4"
+                    aria-hidden="true"
+                  ></video>
+                  <span class="mini-book">秋山小记</span
+                  ><span class="mini-page"
+                    ><svg class="icon" aria-hidden="true" width="24" height="24">
+                      <use href="assets/icons.svg?v=market#book-2"></use></svg
+                    ><span>1 / 3</span></span
+                  >
+                  <span class="device-expand"
+                    ><svg class="icon" aria-hidden="true" width="24" height="24">
+                      <use href="assets/icons.svg?v=market#arrow-up-right"></use></svg
+                  ></span>
+                </span>
+              </button>
             </div>
+            <div class="device-bar" hidden>
+              <span>点选屏幕，放大体验</span>
+              <button type="button" class="preview-toggle" hidden>
+                <svg class="icon" aria-hidden="true" width="24" height="24">
+                  <use href="assets/icons.svg?v=market#player-pause"></use></svg
+                ><svg class="icon" aria-hidden="true" width="24" height="24">
+                  <use href="assets/icons.svg?v=market#player-play"></use></svg
+                ><span>暂停预览</span>
+              </button>
+            </div>
+            <dialog class="device-viewer" aria-label="三端互动体验">
+              <div class="viewer-tools">
+                <div class="viewer-choices" role="group" aria-label="选择设备">
+                  <button type="button" data-view="monitor" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true" width="24" height="24">
+                      <use href="assets/icons.svg?v=market#movie"></use></svg
+                    >电脑
+                  </button>
+                  <button type="button" data-view="tablet" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true" width="24" height="24">
+                      <use href="assets/icons.svg?v=market#headphones"></use></svg
+                    >平板
+                  </button>
+                  <button type="button" data-view="phone" aria-pressed="false">
+                    <svg class="icon" aria-hidden="true" width="24" height="24">
+                      <use href="assets/icons.svg?v=market#book-2"></use></svg
+                    >手机
+                  </button>
+                </div>
+                <button type="button" class="viewer-close" aria-label="关闭体验">
+                  <svg class="icon" aria-hidden="true" width="24" height="24">
+                    <use href="assets/icons.svg?v=market#x"></use>
+                  </svg>
+                </button>
+              </div>
+              <div class="viewer-stage">
+                <div class="viewer-frame"></div>
+              </div>
+              <div class="viewer-caption">
+                <span role="status"></span>
+                <button type="button" class="backdrop-toggle" hidden>
+                  <svg class="icon" aria-hidden="true" width="24" height="24">
+                    <use href="assets/icons.svg?v=market#player-pause"></use></svg
+                  ><svg class="icon" aria-hidden="true" width="24" height="24">
+                    <use href="assets/icons.svg?v=market#player-play"></use></svg
+                  ><span>暂停背景</span>
+                </button>
+              </div>
+            </dialog>
             <div class="functions">
               <article>
                 <svg class="icon" aria-hidden="true" width="24" height="24">

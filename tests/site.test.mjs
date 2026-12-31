@@ -40,9 +40,11 @@ test("Navigation, help, page metadata and the script-free preview use the market
     "index.html",
     "404.html",
     "site.js",
+    "devices.js",
     "market.js",
     "motion.js",
     "styles.css",
+    "devices.css",
     "motion.css",
     "market.css",
     "assets/market-data.js",
@@ -114,6 +116,42 @@ test("Every scene has mobile, HD and 4K files with audio and fast-start metadata
       assert.ok(tracks.includes("vide") && tracks.includes("soun"), path);
     }
   }
+});
+
+test("Each device preview has a poster, an accessible viewer choice and a lazy, silent clip", () => {
+  const features = html.match(/<section id="features"[\s\S]*?<\/section>/)[0];
+  const buttons = [...features.matchAll(/<button\s+[^>]*data-device="(\w+)"[\s\S]*?<\/button>/g)];
+  const names = ["monitor", "tablet", "phone"];
+  assert.deepEqual(
+    buttons.map(([, name]) => name),
+    names,
+  );
+  assert.deepEqual(
+    [...features.matchAll(/data-view="(\w+)"/g)].map(([, name]) => name),
+    names,
+  );
+  assert.match(features, /<dialog class="device-viewer" aria-label="[^"]+"/);
+  for (const [button, name] of buttons) {
+    assert.match(button, /aria-haspopup="dialog"/);
+    assert.match(button, /aria-label="[^"]+"/);
+    assert.match(button, /<img\s[^>]*src="assets\//);
+    const [video] = button.match(/<video\s[^>]*>/);
+    assert.doesNotMatch(video, /\s(?:autoplay|controls|src)\b/);
+    for (const attr of ["muted", "loop", "playsinline", 'preload="none"'])
+      assert.ok(video.includes(attr), name + " " + attr);
+    const sources = [...video.matchAll(/data-(?:src|large)="(assets\/screens\/[\w-]+\.mp4)"/g)];
+    assert.equal(sources.length, name === "monitor" ? 2 : 1);
+    for (const [, path] of sources) {
+      const clip = readFileSync(new URL(path, root));
+      const metadata = clip.indexOf("moov");
+      const data = clip.indexOf("mdat");
+      assert.ok(metadata > 0 && data > metadata, path);
+      const tracks = clip.subarray(metadata, data);
+      assert.ok(tracks.includes("vide") && !tracks.includes("soun"), path);
+    }
+  }
+  assert.equal(html.match(/<audio\b/g).length, 1, "one shared music player");
+  assert.equal(html.match(/class="reading-screen"/g).length, 1, "one shared reader");
 });
 
 test("Demo media stays on direct file links until the visitor chooses to play", () => {

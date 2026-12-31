@@ -1,6 +1,6 @@
 @font-face {
   font-family: YingChuanSans;
-  src: url("assets/yingchuan-sans.woff2?v=market") format("woff2");
+  src: url("assets/yingchuan-sans.woff2?v=devices") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -1099,111 +1099,6 @@ svg.icon {
   max-width: 34em;
   margin-inline: auto;
 }
-.devices {
-  width: min(100%, max(63rem, 82%));
-  position: relative;
-  margin: clamp(2.875rem, 5vw, 5.625rem) auto clamp(3.5rem, 7vw, 6.625rem);
-  aspect-ratio: 2.25;
-  isolation: isolate;
-}
-.devices::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 -1%;
-  background: radial-gradient(ellipse at 50% 70%, #41baab24, transparent 72%);
-  filter: blur(20px);
-  z-index: -1;
-}
-.devices::after {
-  content: "";
-  position: absolute;
-  bottom: -5%;
-  width: 100%;
-  height: 12%;
-  background: radial-gradient(ellipse, #02181859, transparent 69%);
-  z-index: -1;
-}
-.devices img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
-}
-.monitor,
-.phone,
-.tablet {
-  position: absolute;
-  background: linear-gradient(135deg, #809093, #242a2e 16%, #243c42 86%, #94adae);
-  box-shadow:
-    0 1px 1px #f5fff840 inset,
-    0 20px 48px #00181930;
-  padding: 0.28%;
-}
-.monitor {
-  width: 73%;
-  aspect-ratio: 16/9;
-  left: 13.5%;
-  top: 0;
-  border-radius: 2%/3%;
-}
-.monitor div {
-  width: 100%;
-  height: 100%;
-  padding: 1.05%;
-  background: #071111;
-  border-radius: inherit;
-}
-.monitor img {
-  border-radius: 1%/2%;
-}
-.monitor::after {
-  content: "";
-  position: absolute;
-  width: 26%;
-  height: 6%;
-  left: 37%;
-  top: 100%;
-  z-index: -1;
-  background: linear-gradient(#101c21 2%, #3c5152 56%, #243a40 90%, #758b8a 92%, #172624);
-  clip-path: polygon(38% 0, 62% 0, 64% 87%, 100% 91%, 100% 100%, 0 100%, 0 91%, 36% 87%);
-}
-.tablet,
-.phone {
-  bottom: 0;
-  border-radius: 6.3%/5%;
-  box-shadow:
-    0 1px 1px #ddffff50 inset,
-    8px 8px 40px #02101565;
-}
-.tablet {
-  left: 1%;
-  width: 25%;
-  aspect-ratio: 0.807;
-}
-.tablet img {
-  object-position: 61%;
-  border: clamp(3px, 0.65vw, 0.6875rem) solid #081417;
-}
-.phone {
-  right: 6%;
-  width: 13.3%;
-  aspect-ratio: 0.495;
-  border-radius: 19%/9.4%;
-}
-.phone img {
-  object-position: 61%;
-  border: clamp(2px, 0.29vw, 0.3125rem) solid #081417;
-}
-.phone::after {
-  position: absolute;
-  content: "";
-  top: 5%;
-  left: 36%;
-  height: 3%;
-  width: 28%;
-  border-radius: 1.125rem;
-  background: #0a1619;
-}
 .functions {
   margin: auto;
   max-width: max(66.25rem, 88%);
@@ -1869,11 +1764,6 @@ details p a {
   }
   .feature-intro {
     text-align: left;
-  }
-  .devices {
-    margin-block: 38px 50px;
-    width: 103%;
-    margin-left: -1.5%;
   }
   .functions {
     gap: 30px;
