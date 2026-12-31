@@ -1,39 +1,3 @@
-/* Opening sequence remains available on demand, without obscuring first paint. */
-.startup-active body {
-  background: #0d1114;
-}
-.startup {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  isolation: isolate;
-  overflow: hidden;
-}
-.startup canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.startup-skip {
-  position: absolute;
-  right: var(--gutter);
-  top: 20px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 46px;
-  padding: 8px 20px;
-  border: 1px solid #9bb0a9;
-  border-radius: 40px;
-  background: #151b20;
-  color: #f0f6f3;
-  font-size: 0.9rem;
-}
-.startup-skip:focus-visible {
-  outline-color: var(--film-accent);
-}
-.startup-skip:hover {
-  border-color: var(--film-accent);
-}
 @keyframes arrive {
   from {
     opacity: 0;
@@ -58,11 +22,10 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .landscapes .current img {
+  .scene-switched .landscapes .current img {
     animation: settle 4.8s var(--ease) both;
     transform-origin: 68% 52%;
   }
-  .hero-copy,
   .demo:not([hidden]),
   .platform-panel:not([hidden]),
   .visible {

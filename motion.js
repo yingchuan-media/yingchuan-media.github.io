@@ -25,6 +25,7 @@
     const value = (i + choices.length) % choices.length;
     if (index === value) return;
     index = value;
+    hero.classList.add("scene-switched");
     choices.forEach((button, n) => {
       button.setAttribute("aria-pressed", String(n === index));
       pictures[n].classList.toggle("current", n === index);

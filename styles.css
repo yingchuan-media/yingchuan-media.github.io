@@ -112,8 +112,7 @@ a {
     background 0.22s,
     border-color 0.22s;
 }
-button,
-select {
+button {
   font: inherit;
   color: inherit;
   border: 0;
@@ -136,8 +135,7 @@ button:active:not(:disabled),
 .button:active {
   transform: scale(0.97);
 }
-:focus-visible,
-.theme-tool:focus-within {
+:focus-visible {
   outline: 3px solid var(--action);
   outline-offset: 5px;
 }
@@ -239,9 +237,6 @@ svg.icon {
 .header:not(.collapsible) {
   background: var(--film-bg);
 }
-.header:not(.collapsible) .theme-tool {
-  display: none;
-}
 .header.solid,
 .header.open {
   background: var(--canvas);
@@ -249,6 +244,7 @@ svg.icon {
   box-shadow: 0 1px var(--border);
 }
 .header-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -310,7 +306,7 @@ svg.icon {
 .header nav a:hover::after {
   transform: none;
 }
-.header:not(.solid, .open) {
+.header:not(.solid, .open) :is(.wordmark, nav, .header-tool, .header-download, .theme-toggle) {
   --action: var(--film-accent);
 }
 .header-actions {
@@ -327,26 +323,84 @@ svg.icon {
   height: 22px;
   width: 22px;
 }
-.theme-tool .icon {
-  display: none;
+.theme-picker {
+  position: relative;
 }
-[data-theme="dark"] .theme-dark,
-[data-theme="light"] .theme-light,
-[data-theme="system"] .theme-system {
-  display: block;
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 56px;
+  min-height: 44px;
+  border-radius: 12px;
 }
-.theme-tool select {
+.theme-toggle:hover,
+.theme-toggle[aria-expanded="true"] {
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+.theme-toggle .icon {
+  width: 22px;
+  height: 22px;
+}
+.theme-toggle .chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.22s var(--ease);
+}
+.theme-toggle[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+#theme-menu {
+  --menu-width: max(164px, 10.25rem);
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  font-size: 1rem;
-  line-height: 1.2;
-}
-.theme-tool option {
-  background: var(--canvas);
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 1;
+  width: var(--menu-width);
+  max-height: calc(100dvh - var(--nav) - 16px);
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--raised);
   color: var(--ink);
+  box-shadow:
+    0 12px 32px #041b1929,
+    0 2px 6px #041b190f;
+}
+#theme-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 11px;
+  gap: 11px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+#theme-menu .icon {
+  width: 20px;
+  height: 20px;
+}
+#theme-menu .check {
+  margin-left: auto;
+  visibility: hidden;
+}
+#theme-menu button:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+#theme-menu button:focus-visible {
+  outline-offset: -2px;
+  outline-width: 2px;
+}
+#theme-menu [aria-checked="true"] {
+  color: var(--action);
+  background: color-mix(in srgb, var(--action) 10%, transparent);
+}
+#theme-menu [aria-checked="true"] .check {
+  visibility: visible;
 }
 .header-download {
   gap: 8px;
@@ -477,28 +531,6 @@ svg.icon {
   width: 21px;
   height: 21px;
   stroke-width: 2;
-}
-.play-opening {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 48px;
-  font-size: 0.96rem;
-}
-.play-opening .icon {
-  width: 31px;
-  height: 31px;
-  border-radius: 50%;
-  padding: 6px 5px 6px 7px;
-  border: 1.25px solid currentColor;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.play-opening:hover .icon {
-  color: var(--film-bg);
-  background: var(--film-ink);
-  border-color: var(--film-ink);
 }
 .all-systems {
   display: inline-flex;
@@ -1772,14 +1804,6 @@ details p a {
     padding: 11px 20px;
     gap: 8px;
   }
-  .play-opening {
-    font-size: 0.86rem;
-    gap: 7px;
-  }
-  .play-opening .icon {
-    width: 26px;
-    height: 26px;
-  }
   .all-systems {
     margin-top: 3px;
     font-size: 0.79rem;
@@ -2025,15 +2049,9 @@ details p a {
   .hero-actions {
     gap: 13px;
   }
-  .opening-long {
-    display: none;
-  }
   .hero .button {
     font-size: 0.86rem;
     padding-inline: 15px;
-  }
-  .play-opening {
-    font-size: 0.81rem;
   }
   .header-download .icon,
   .choices .icon,
@@ -2108,6 +2126,18 @@ details p a {
   }
 }
 @container (max-width: 36rem) {
+  .theme-picker {
+    position: static;
+  }
+  .theme-toggle {
+    width: 48px;
+    gap: 2px;
+  }
+  #theme-menu {
+    top: calc(100% + 4px);
+    max-width: 100%;
+    right: clamp(0px, 100% - var(--menu-width), 4rem);
+  }
   .platforms {
     justify-content: space-between;
     gap: 8px;

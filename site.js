@@ -1,19 +1,27 @@
 (() => {
   const root = document.documentElement;
-  const theme = document.querySelector("#theme-select");
+  const picker = document.querySelector(".theme-picker");
+  const themeToggle = picker.querySelector(".theme-toggle");
+  const themeMenu = picker.querySelector("#theme-menu");
+  const themeOptions = [...themeMenu.querySelectorAll("[role=menuitemradio]")];
   const light = matchMedia("(prefers-color-scheme: light)");
   function updateTheme() {
-    const bright = theme.value === "light" || (theme.value === "system" && light.matches);
-    root.dataset.theme = theme.value;
+    const value = root.dataset.theme;
+    const bright = value === "light" || (value === "system" && light.matches);
+    for (const option of themeOptions) {
+      const selected = option.dataset.value === value;
+      option.setAttribute("aria-checked", String(selected));
+      if (selected) {
+        themeToggle.title = "选择主题，当前" + option.textContent.trim();
+        themeToggle.setAttribute("aria-label", themeToggle.title);
+      }
+    }
+    const icon = themeMenu.querySelector(
+      bright ? '[data-value="light"] use' : '[data-value="dark"] use',
+    );
+    themeToggle.querySelector("use").setAttribute("href", icon.getAttribute("href"));
     document.querySelector('meta[name="theme-color"]').content = bright ? "#f6f8f5" : "#091517";
   }
-  theme.value = root.dataset.theme;
-  theme.addEventListener("change", () => {
-    updateTheme();
-    try {
-      localStorage.setItem("yingchuan-site-theme", theme.value);
-    } catch {}
-  });
   light.addEventListener("change", updateTheme);
   updateTheme();
 
@@ -24,6 +32,56 @@
     menu.setAttribute("aria-expanded", String(open));
     header.classList.toggle("open", open);
   }
+
+  function closeThemes(restoreFocus = false) {
+    themeToggle.setAttribute("aria-expanded", "false");
+    themeMenu.hidden = true;
+    if (restoreFocus) themeToggle.focus({ preventScroll: true });
+  }
+  function openThemes(option = themeMenu.querySelector('[aria-checked="true"]')) {
+    toggleMenu(false);
+    themeToggle.setAttribute("aria-expanded", "true");
+    themeMenu.hidden = false;
+    option.focus({ preventScroll: true });
+  }
+  themeToggle.addEventListener("click", () => {
+    if (themeMenu.hidden) openThemes();
+    else closeThemes(true);
+  });
+  themeToggle.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    openThemes(event.key === "ArrowDown" ? themeOptions[0] : themeOptions.at(-1));
+  });
+  themeOptions.forEach((option, index) => {
+    option.addEventListener("click", () => {
+      root.dataset.theme = option.dataset.value;
+      updateTheme();
+      closeThemes(true);
+      try {
+        localStorage.setItem("yingchuan-site-theme", root.dataset.theme);
+      } catch {
+        // The selected theme still works for this page when storage is disabled.
+      }
+    });
+    option.addEventListener("keydown", (event) => {
+      const count = themeOptions.length;
+      const move = {
+        ArrowDown: (index + 1) % count,
+        ArrowUp: (index + count - 1) % count,
+        Home: 0,
+        End: count - 1,
+      };
+      if (event.key === "Tab") return closeThemes(true);
+      if (!Object.hasOwn(move, event.key)) return;
+      event.preventDefault();
+      themeOptions[move[event.key]].focus();
+    });
+  });
+  picker.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !picker.contains(event.relatedTarget)) closeThemes();
+  });
+  picker.hidden = false;
   menu.hidden = false;
   header.classList.add("collapsible");
   menu.addEventListener("click", () => {
@@ -32,12 +90,15 @@
     if (open) nav.querySelector("a").focus({ preventScroll: true });
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && header.classList.contains("open")) {
+    if (event.key !== "Escape") return;
+    if (!themeMenu.hidden) closeThemes(true);
+    else if (header.classList.contains("open")) {
       toggleMenu(false);
       menu.focus();
     }
   });
   document.addEventListener("click", (event) => {
+    if (!themeMenu.hidden && !picker.contains(event.target)) closeThemes();
     if (!menu.contains(event.target)) toggleMenu(false);
   });
   header.addEventListener("focusout", (event) => {

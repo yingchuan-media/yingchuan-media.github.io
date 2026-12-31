@@ -1,10 +1,32 @@
 import assert from "node:assert/strict";
 import { statSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 const html = read("index.html");
+
+test("The homepage has no opening overlay, replay control or startup scripts", () => {
+  assert.doesNotMatch(html, /id="startup"|data-replay-startup|src="startup(?:-timing)?\.js/);
+});
+
+test("The theme menu matches saved preferences and falls back to the system", () => {
+  const options = [...html.matchAll(/role="menuitemradio"\s+data-value="([^"]+)"/g)];
+  assert.deepEqual(
+    options.map(([, value]) => value),
+    ["system", "light", "dark"],
+  );
+  const init = read("theme.js");
+  for (const value of ["system", "light", "dark", "invalid", null]) {
+    const dataset = { theme: "system" };
+    runInNewContext(init, {
+      document: { documentElement: { dataset } },
+      localStorage: { getItem: (key) => (key === "yingchuan-site-theme" ? value : null) },
+    });
+    assert.equal(dataset.theme, ["light", "dark"].includes(value) ? value : "system");
+  }
+});
 
 test("The picker offers the v2 recommendation and five general subscriptions without scripts", () => {
   const prefix = "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/";
