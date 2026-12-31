@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { statSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
+import catalog from "../assets/market-data.js";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -28,18 +29,49 @@ test("The theme menu matches saved preferences and falls back to the system", ()
   }
 });
 
-test("The picker offers the v2 recommendation and five general subscriptions without scripts", () => {
-  const prefix = "https://raw.githubusercontent.com/yingchuan-media/yingchuan-sources/v2/";
-  const picker = html.match(/<div class="source-options">([\s\S]*?)<\/div>/)[1];
-  const urls = [...picker.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
-  assert.equal(urls[0], prefix + "plugins/subscription.json");
-  assert.deepEqual(
-    urls.slice(1).sort(),
-    ["comic", "film-tv", "music", "novel", "short-drama"].map(
-      (category) => prefix + "subscriptions/" + category + ".json",
-    ),
-  );
-  assert.ok(!html.includes("subscriptions/unknown.json"));
+test("Navigation, help, page metadata and the script-free preview use the market", () => {
+  assert.match(html, /<nav[\s\S]*?<a href="#market">市场<\/a>[\s\S]*?<\/nav>/);
+  assert.match(html, /<footer[\s\S]*?<a href="#market">市场<\/a>/);
+  assert.match(html, /<h2 id="market-title">插件市场<\/h2>/);
+  assert.match(html, /<meta\s+property="og:description"\s+content="[^"]*插件市场/);
+  const preview = html.match(/class="market-preview">([\s\S]*?)<\/p>/)[1];
+  for (const item of catalog.slice(0, 6)) assert.ok(preview.includes(item.name), item.name);
+  for (const path of [
+    "index.html",
+    "404.html",
+    "site.js",
+    "market.js",
+    "motion.js",
+    "styles.css",
+    "motion.css",
+    "market.css",
+    "assets/market-data.js",
+  ])
+    assert.doesNotMatch(
+      read(path),
+      /订阅|subscription|clipboard|copy-action|source-options/i,
+      path,
+    );
+});
+
+test("The public market snapshot carries display fields only, with no addresses or packages", () => {
+  const types = new Set();
+  const names = new Set();
+  for (const item of catalog) {
+    const source = ["public-live", "public-vod"].includes(item.type);
+    const fields = ["name", "type", "description"];
+    if (!source) fields.push("author", "version", "minAppVersion");
+    assert.deepEqual(Object.keys(item).sort(), fields.sort(), item.name);
+    assert.ok(fields.every((key) => typeof item[key] === "string" && item[key].trim()));
+    assert.doesNotMatch(JSON.stringify(item), /https?:|www\.|\.ycplugin|\.json|\.m3u/i);
+    assert.ok(!names.has(item.name), item.name);
+    names.add(item.name);
+    types.add(source ? "public" : item.type);
+  }
+  const select = html.match(/<select aria-label="市场分类"[^>]*>([\s\S]*?)<\/select>/)[1];
+  const categories = [...select.matchAll(/<option value="([^"]+)"/g)].map(([, key]) => key);
+  assert.deepEqual(new Set(categories), new Set(["all", ...types]));
+  assert.ok(types.has("public") && types.has("video") && types.has("cloud"));
 });
 
 test("Navigation and accessible controls point to unique elements", () => {

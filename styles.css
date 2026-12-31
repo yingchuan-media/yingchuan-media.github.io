@@ -1,12 +1,12 @@
 @font-face {
   font-family: YingChuanSans;
-  src: url("assets/yingchuan-sans.woff2?v=river") format("woff2");
+  src: url("assets/yingchuan-sans.woff2?v=market") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: YingChuanSerif;
-  src: url("assets/yingchuan-serif.woff2") format("woff2");
+  src: url("assets/yingchuan-serif.woff2?v=market") format("woff2");
   font-weight: 590;
   font-display: swap;
 }
@@ -712,7 +712,6 @@ svg.icon {
 /* Try the three local samples */
 .experience,
 .studio,
-.subscriptions,
 .faq {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
@@ -732,8 +731,7 @@ svg.icon {
   font-size: clamp(2rem, 3.08vw, 3.34rem);
 }
 .experience-intro p,
-.feature-intro p,
-.subscription-intro > p {
+.feature-intro p {
   margin-top: 1.125rem;
 }
 .studio {
@@ -1232,103 +1230,9 @@ svg.icon {
   line-height: 1.9;
 }
 
-/* Plugin subscription picker */
-.subscriptions {
-  align-items: center;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
-}
-.subscription-intro > p,
-.subscription-box p {
-  max-width: 30em;
-}
-.subscription-intro ol {
-  list-style: decimal-leading-zero;
-  padding-left: 1.75rem;
-  margin-block: 1.875rem 1.125rem;
-  font-size: 0.95rem;
-}
-.subscription-intro li {
-  padding-left: 0.4375rem;
-  margin-bottom: 0.8125rem;
-}
-.subscription-intro li::marker {
-  font-size: 0.8rem;
-  color: var(--action);
-  font-variant-numeric: tabular-nums;
-}
-.subscription-intro .inline-link,
 .faq .inline-link,
 .faq-list a {
   color: var(--action);
-}
-.subscription-box {
-  border-radius: var(--round);
-  background: var(--surface);
-  padding: clamp(1.625rem, 3vw, 3.125rem);
-}
-.subscription-box h3 {
-  font-size: 1.4rem;
-}
-.subscription-box p {
-  font-size: 0.93rem;
-  margin-top: 0.625rem;
-}
-.source-options {
-  display: flex;
-  gap: 0.625rem;
-  flex-wrap: wrap;
-  margin-block: 1.5rem;
-}
-.source-options :is(button, a) {
-  border-radius: 2.5rem;
-  min-height: 2.625rem;
-  border: 1px solid var(--border);
-  padding: 0.4375rem clamp(0.8125rem, 1.1vw, 1.25rem);
-  font-size: 0.93rem;
-}
-.source-options :is(button, a):hover,
-.source-options [aria-pressed="true"] {
-  color: var(--action);
-  border-color: currentColor;
-}
-.source-options [aria-pressed="true"] {
-  background: color-mix(in srgb, var(--action) 9%, transparent);
-}
-.address {
-  display: block;
-  font:
-    400 0.88rem/1.75 ui-monospace,
-    "Cascadia Mono",
-    monospace;
-  padding: 1rem 1.125rem;
-  background: var(--canvas);
-  border-radius: 0.75rem;
-  overflow-wrap: anywhere;
-  user-select: all;
-}
-.address:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.copy-action {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.375rem 0 1.0625rem;
-}
-.copy-action .button {
-  min-height: 2.875rem;
-  font-size: 0.93rem;
-  padding: 0.625rem 1.1875rem;
-}
-.copy-action span {
-  color: var(--action);
-  font-size: 0.85rem;
-}
-.subscription-box .source-note {
-  font-size: 0.83rem;
-  min-height: 3.5em;
 }
 
 /* Downloads */
@@ -1626,13 +1530,9 @@ details p a {
   .functions article {
     gap: 14px;
   }
-  .copy-action {
-    gap: 10px;
-  }
 }
 @media (max-width: 900px) {
   .experience,
-  .subscriptions,
   .faq {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1666,16 +1566,6 @@ details p a {
   }
   .page {
     padding: 28px;
-  }
-  .subscriptions {
-    gap: 34px;
-  }
-  .subscription-intro > p,
-  .subscription-box p {
-    max-width: none;
-  }
-  .subscription-box .source-note {
-    min-height: 0;
   }
   .platforms {
     justify-content: space-between;
@@ -1906,8 +1796,7 @@ details p a {
     font-size: clamp(1.87rem, 7.2vw, 2.45rem);
   }
   .experience-intro p,
-  .feature-intro p,
-  .subscription-intro > p {
+  .feature-intro p {
     font-size: 0.95rem;
     margin-top: 12px;
   }
@@ -1994,7 +1883,6 @@ details p a {
     margin-bottom: 6px;
   }
   .functions p,
-  .subscription-intro li,
   .installers p,
   details p {
     font-size: 0.91rem;
@@ -2002,26 +1890,6 @@ details p a {
   .functions .icon {
     width: 25px;
     height: 25px;
-  }
-  .subscription-intro ol {
-    margin-block: 20px 10px;
-  }
-  .subscriptions {
-    gap: 24px;
-  }
-  .subscription-box {
-    padding: 24px;
-  }
-  .source-options {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .source-options :is(button, a) {
-    text-align: center;
-  }
-  .address {
-    font-size: 0.79rem;
   }
   .download-heading {
     display: block;
@@ -2137,12 +2005,6 @@ details p a {
   }
   .header nav {
     gap: 8px;
-  }
-  .subscription-box {
-    padding: 19px;
-  }
-  .source-options :is(button, a) {
-    padding-inline: 8px;
   }
   .package {
     padding: 11px 12px;

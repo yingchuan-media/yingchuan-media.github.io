@@ -341,42 +341,4 @@
   larger.addEventListener("click", () => changeSize(1));
   showPage();
   type.hidden = pager.hidden = false;
-
-  // Preserve the original links as a no-script fallback and sole source of URLs.
-  const choices = document.querySelector(".source-options");
-  const address = document.querySelector(".address");
-  const status = document.querySelector(".copy-action [role=status]");
-  const copy = document.querySelector(".copy-action button");
-  const note = document.querySelector(".source-note");
-  const warning = note.textContent;
-  const sourceButtons = [...choices.querySelectorAll("a")].map((link) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = link.textContent;
-    button.addEventListener("click", () => {
-      sourceButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-      address.href = address.textContent = link.href;
-      status.textContent = "";
-      note.textContent = link.dataset.note || warning;
-    });
-    link.replaceWith(button);
-    return button;
-  });
-  sourceButtons[0].click();
-  document.querySelector(".source-selection").hidden = false;
-  copy.addEventListener("click", async () => {
-    const url = address.href;
-    try {
-      await navigator.clipboard.writeText(url);
-      if (address.href === url) status.textContent = "地址已复制";
-    } catch {
-      if (address.href !== url) return;
-      const range = document.createRange();
-      range.selectNodeContents(address);
-      const selection = getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = "请手动复制上方地址";
-    }
-  });
 })();

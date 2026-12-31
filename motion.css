@@ -1,3 +1,8 @@
+@keyframes fade-backdrop {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes arrive {
   from {
     opacity: 0;
@@ -109,7 +114,7 @@
   .choices.visible,
   .stage.visible,
   .functions article.visible:nth-child(even),
-  .subscription-box.visible,
+  .market-body.visible,
   .platforms.visible,
   .faq-list.visible {
     animation-delay: 90ms;
@@ -137,7 +142,7 @@
   }
   .platform-panel[data-enter] .package,
   .demo[data-enter] figcaption,
-  .copy-action [role="status"]:not(:empty) {
+  .market-list > li {
     --rise: 0.6rem;
     animation: arrive 0.4s var(--ease) backwards;
   }
@@ -146,6 +151,19 @@
   }
   .package-list .package:nth-child(3) {
     animation-delay: 110ms;
+  }
+  .market-list > li:nth-child(3n + 2) {
+    animation-delay: 35ms;
+  }
+  .market-list > li:nth-child(3n) {
+    animation-delay: 70ms;
+  }
+  .market-detail[open] {
+    --rise: 1rem;
+    animation: arrive 0.28s var(--ease);
+  }
+  .market-detail[open]::backdrop {
+    animation: fade-backdrop 0.2s ease;
   }
   #theme-menu:not([hidden]),
   .header.open nav {
@@ -214,6 +232,16 @@
   }
   .footer-links a:last-child:hover .icon {
     transform: translateY(-0.22rem);
+  }
+  .market-list .market-icon,
+  .market-list button > .icon {
+    transition: transform 0.32s var(--ease);
+  }
+  .market-list button:hover .market-icon {
+    transform: translateY(-0.15rem);
+  }
+  .market-list button:hover > .icon {
+    transform: translateX(0.2rem);
   }
 }
 @media (prefers-reduced-motion: reduce) {

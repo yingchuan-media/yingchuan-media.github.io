@@ -268,7 +268,9 @@
     });
   }
   if ("MutationObserver" in window)
-    document.querySelectorAll(".scene-options, .platforms").forEach(followSelection);
+    document
+      .querySelectorAll(".scene-options, .market-filters, .platforms")
+      .forEach(followSelection);
 
   let touch;
   hero.addEventListener(
@@ -326,7 +328,7 @@
   document
     .querySelectorAll(
       ".experience-intro, .choices, .stage, .feature-intro, .devices, .functions article, " +
-        ".subscription-intro, .subscription-box, .download-heading, .platforms, .faq > div",
+        ".market-heading, .market-body, .download-heading, .platforms, .faq > div",
     )
     .forEach((part) => reveal.observe(part));
 })();
