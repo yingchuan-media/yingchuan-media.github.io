@@ -6,8 +6,8 @@
   const [prev, next] = selector.querySelectorAll(".scene-progress button");
   const heading = document.querySelector("#hero-title");
   const description = document.querySelector("#hero-description");
-  const copy = heading.parentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const ease = "cubic-bezier(.22, 1, .36, 1)";
   const lines = (node) => [node.firstChild.textContent.trim(), node.lastChild.textContent.trim()];
   const scenes = [
     [lines(heading), lines(description)],
@@ -21,12 +21,17 @@
     ],
   ];
   let index = 0;
-  const updateVideo = setupPlayback();
+  const changeBackdrop = setupPlayback();
+
+  function cancelAnimations(node) {
+    node.getAnimations?.().forEach((animation) => animation.cancel());
+  }
 
   function setupPlayback() {
     const video = hero.querySelector(".scene-video video");
     const play = selector.querySelector(".scene-play");
     const sound = selector.querySelector(".scene-sound");
+    const ring = play.querySelector(".loop-ring circle:last-child");
     const samples = [...document.querySelectorAll(".demo video, .demo audio")];
     const mobile = matchMedia("(max-width: 700px)");
     const large = matchMedia(
@@ -36,6 +41,23 @@
     let visible = !("IntersectionObserver" in window);
     let allow4k = true;
     let request = 0;
+    let incoming, frameFade;
+    let elapsed = 0;
+
+    function progress() {
+      if (!video.classList.contains("ready")) return;
+      const time = video.currentTime;
+      const percent = video.duration ? (100 * time) / video.duration : 0;
+      ring.classList.toggle("advancing", time > elapsed && !video.paused);
+      ring.setAttribute("stroke-dashoffset", 100 - percent);
+      elapsed = time;
+    }
+
+    function cancelEntry() {
+      if (incoming) incoming.onfinish = null;
+      incoming?.cancel();
+      incoming = null;
+    }
 
     function control(button, label, icon) {
       button.title = label;
@@ -63,7 +85,7 @@
       ++request;
       video.pause();
       video.classList.remove("ready");
-      if (allow4k && video.error && video.src.endsWith("-4k.mp4")) {
+      if (allow4k && video.error && video.src.includes("-4k.mp4")) {
         allow4k = false;
         return update();
       }
@@ -74,16 +96,27 @@
 
     // One decoder for all scenes. Leave the matching illustration visible until playback starts.
     async function update() {
+      cancelEntry();
+      frameFade?.cancel();
+      frameFade = null;
       const id = ++request;
       const size = mobile.matches ? "-small" : large.matches && allow4k ? "-4k" : "";
-      const src = "assets/scenes/" + pictures[index].dataset.scene + size + ".mp4";
+      const src = "assets/scenes/" + pictures[index].dataset.scene + size + ".mp4?v=flow";
       const changed = video.getAttribute("src") !== src || video.error;
-      if (changed) video.classList.remove("ready");
+      if (changed) {
+        video.classList.remove("ready");
+        ring.classList.remove("advancing");
+        ring.setAttribute("stroke-dashoffset", 100);
+        elapsed = 0;
+      }
       if (!enabled || !visible || document.hidden || samples.some((sample) => !sample.paused)) {
         video.pause();
         return;
       }
-      if (changed) video.src = src;
+      if (changed) {
+        video.dataset.scene = pictures[index].dataset.scene;
+        video.src = src;
+      }
       try {
         await video.play();
       } catch (error) {
@@ -114,6 +147,7 @@
       if (video.paused && video.currentTime < 0.1) update();
     });
     video.addEventListener("playing", () => video.classList.add("ready"));
+    video.addEventListener("timeupdate", progress);
     for (const event of ["play", "pause", "volumechange"]) video.addEventListener(event, render);
     for (const sample of samples) {
       sample.addEventListener("play", update);
@@ -126,6 +160,9 @@
       if (reduced.matches) {
         enabled = false;
         update();
+        document
+          .querySelectorAll(".landscapes picture, .selection-line, .scene-progress b")
+          .forEach(cancelAnimations);
       }
     });
     render();
@@ -141,36 +178,98 @@
       );
       observer.observe(hero);
     } else update();
-    return update;
+    // Dissolve from the actual playing frame. The incoming poster covers the decoder swap.
+    return (previous, direction) => {
+      const current = pictures[index];
+      if (reduced.matches || !current.animate) return update();
+      const duration = 540;
+      const live = !video.paused && video.classList.contains("ready");
+      // A second choice should keep fading the original frame, not bring it back to full opacity.
+      const fadeFrame = live && !frameFade;
+      const layer = fadeFrame ? video.parentElement : previous;
+      const transform = getComputedStyle(layer).transform;
+      if (live) cancelEntry();
+      else update();
+      cancelAnimations(current);
+      const fade = layer.animate(
+        [
+          { opacity: 1, transform },
+          { opacity: 0, transform: `translateX(${direction * -1.5}%) scale(1.04)` },
+        ],
+        { duration, easing: "cubic-bezier(.38, 0, .2, 1)", fill: fadeFrame ? "forwards" : "none" },
+      );
+      if (fadeFrame) frameFade = fade;
+      incoming = current.animate(
+        [
+          { zIndex: -1, transform: `translateX(${direction * 1.5}%) scale(1.05)` },
+          { zIndex: -1, transform: "none" },
+        ],
+        { duration, easing: ease },
+      );
+      if (live) incoming.onfinish = update;
+    };
   }
 
   function selectScene(i) {
     const value = (i + choices.length) % choices.length;
     if (index === value) return;
+    const previous = pictures[index];
+    const direction = Math.sign(i - index);
     index = value;
     choices.forEach((button, n) => {
       button.setAttribute("aria-pressed", String(n === index));
       pictures[n].classList.toggle("current", n === index);
     });
-    updateVideo();
-    selector.querySelector("b").textContent = String(index + 1).padStart(2, "0");
+    changeBackdrop(previous, direction);
+    const counter = selector.querySelector("b");
+    counter.textContent = String(index + 1).padStart(2, "0");
+    if (!reduced.matches)
+      counter.animate?.(
+        [
+          { opacity: 0, transform: `translateY(${direction * 55}%)` },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 430, easing: ease },
+      );
     [heading, description].forEach((node, n) => {
-      const [first, last] = scenes[index][n];
+      const [first, last] = scenes[index][n].map((text) =>
+        Object.assign(document.createElement("span"), { textContent: text }),
+      );
       node.replaceChildren(first, document.createElement("br"), last);
     });
-    if (!reduced.matches && copy.animate)
-      copy.animate(
-        [
-          { opacity: 0, transform: "translateY(10px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        { duration: 450, easing: "cubic-bezier(.22,1,.36,1)" },
-      );
   }
   choices.forEach((button, n) => button.addEventListener("click", () => selectScene(n)));
   prev.addEventListener("click", () => selectScene(index - 1));
   next.addEventListener("click", () => selectScene(index + 1));
   selector.hidden = false;
+
+  // Move the underline with its selected button, even when navigation came from a swipe or key.
+  function followSelection(group) {
+    const line = document.createElement("span");
+    line.className = "selection-line";
+    line.setAttribute("aria-hidden", "true");
+    function move() {
+      const selected = group.querySelector('[aria-pressed="true"], [aria-selected="true"]');
+      if (!selected || selected === line.parentElement) return;
+      const from = line.getBoundingClientRect();
+      cancelAnimations(line);
+      selected.append(line);
+      if (reduced.matches || !from.width || !line.animate) return;
+      const to = line.getBoundingClientRect();
+      if (!to.width || Math.abs(from.top - to.top) > 5) return;
+      const start = `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})`;
+      line.animate([{ transform: start }, { transform: "none" }], { duration: 470, easing: ease });
+    }
+    move();
+    group.classList.add("has-selection-line");
+    new MutationObserver(move).observe(group, {
+      subtree: true,
+      attributeFilter: ["aria-selected", "aria-pressed"],
+    });
+  }
+  if ("MutationObserver" in window)
+    document.querySelectorAll(".scene-options, .platforms").forEach(followSelection);
+
   let touch;
   hero.addEventListener(
     "touchstart",
@@ -222,9 +321,12 @@
         reveal.unobserve(target);
       }
     },
-    { threshold: 0.12 },
+    { rootMargin: "0px 0px 24px" },
   );
   document
-    .querySelectorAll(".devices, .feature-intro, .experience-intro")
+    .querySelectorAll(
+      ".experience-intro, .choices, .stage, .feature-intro, .devices, .functions article, " +
+        ".subscription-intro, .subscription-box, .download-heading, .platforms, .faq > div",
+    )
     .forEach((part) => reveal.observe(part));
 })();

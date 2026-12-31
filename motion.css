@@ -1,11 +1,49 @@
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(var(--rise, 1.5rem));
+  }
+}
+@keyframes unfold-line {
+  from {
+    clip-path: inset(0 -0.2em 100% -0.2em);
+    transform: translateY(0.42em);
+    opacity: 0;
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    clip-path: inset(-0.1em -0.2em);
+  }
+}
+@keyframes assemble {
+  from {
+    transform: perspective(80rem) translate(var(--from-x, 0%), 14%) rotateX(8deg)
+      rotate(var(--lean, 0deg)) scale(0.95);
+    opacity: 0;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from-x, 1.25rem));
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.45rem) scale(0.97);
+  }
+}
+@keyframes catch-light {
+  from {
+    transform: translateX(-180%) skewX(-22deg);
+  }
+  to {
+    transform: translateX(360%) skewX(-22deg);
+  }
+}
+@keyframes sweep-landscape {
+  to {
+    transform: translateY(9%);
   }
 }
 @keyframes rotate-record {
@@ -13,17 +51,123 @@
     transform: rotate(360deg);
   }
 }
+.has-selection-line button::after {
+  display: none;
+}
+.selection-line {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: left;
+  inset: auto 0 -1px;
+  height: 0.1875rem;
+  background: var(--action);
+}
+.scene-options .selection-line {
+  inset: auto 1px 0;
+  height: max(2px, 0.125rem);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .demo:not([hidden]),
-  .platform-panel:not([hidden]),
-  .visible {
-    animation: arrive 0.56s var(--ease) both;
+  /* Only a visitor-initiated scene change inserts these lines. */
+  #hero-title span,
+  #hero-description span {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: top;
+    animation: unfold-line 0.64s var(--ease) backwards;
+  }
+  #hero-title span:last-child {
+    animation-delay: 70ms;
+  }
+  #hero-description span {
+    --rise: 0.85em;
+    animation: arrive 0.52s 115ms var(--ease) backwards;
+  }
+  #hero-description span:last-child {
+    animation-delay: 155ms;
+  }
+  .loop-ring .advancing {
+    transition: stroke-dashoffset 0.24s linear;
+  }
+  .scene-sound.audible .icon {
+    animation: menu-in 0.26s var(--ease);
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (min-width: 901px) {
+      .hero:not(.missing) .landscapes {
+        animation: sweep-landscape linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 100svh;
+      }
+    }
+  }
+
+  /* One entrance per section. The final layout is also the no-script state. */
+  .visible:not(.devices) {
+    animation: arrive 0.68s var(--ease) backwards;
+  }
+  .choices.visible,
+  .stage.visible,
+  .functions article.visible:nth-child(even),
+  .subscription-box.visible,
+  .platforms.visible,
+  .faq-list.visible {
+    animation-delay: 90ms;
+  }
+  .devices.visible > * {
+    animation: assemble 0.9s var(--ease) backwards;
+    transform-origin: 50% 100%;
   }
   .devices.visible .tablet {
-    animation: arrive 0.76s 0.08s var(--ease) both;
+    --from-x: -18%;
+    --lean: -5deg;
+    animation-delay: 105ms;
   }
   .devices.visible .phone {
-    animation: arrive 0.8s 0.16s var(--ease) both;
+    --from-x: 26%;
+    --lean: 6deg;
+    animation-delay: 185ms;
+  }
+
+  [data-enter="previous"] {
+    --from-x: -1.25rem;
+  }
+  [data-enter]:not([hidden]) {
+    animation: panel-in 0.42s var(--ease) backwards;
+  }
+  .platform-panel[data-enter] .package,
+  .demo[data-enter] figcaption,
+  .copy-action [role="status"]:not(:empty) {
+    --rise: 0.6rem;
+    animation: arrive 0.4s var(--ease) backwards;
+  }
+  .package-list .package:nth-child(2) {
+    animation-delay: 55ms;
+  }
+  .package-list .package:nth-child(3) {
+    animation-delay: 110ms;
+  }
+  #theme-menu:not([hidden]),
+  .header.open nav {
+    transform-origin: top right;
+    animation: menu-in 0.24s var(--ease);
+  }
+  details[open] p {
+    --rise: -0.45rem;
+    animation: arrive 0.32s var(--ease);
+  }
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      transition:
+        block-size 0.32s var(--ease),
+        content-visibility 0.32s allow-discrete;
+    }
+    details[open]::details-content {
+      block-size: auto;
+    }
   }
   .vinyl {
     animation: rotate-record 7s linear infinite;
@@ -31,6 +175,45 @@
   }
   .playing .vinyl {
     animation-play-state: running;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero .button {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .button::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 42%;
+    background: linear-gradient(90deg, transparent, #ffffff57, transparent);
+    transform: translateX(-180%);
+    pointer-events: none;
+  }
+  .hero .button:is(:hover, :focus-visible)::before {
+    animation: catch-light 0.78s ease-out;
+  }
+  .scene-progress .icon,
+  .scene-playback .icon,
+  .film-play .icon,
+  .choices button .icon:first-child,
+  .footer-links a:last-child .icon {
+    transition: transform 0.32s var(--ease);
+  }
+  .scene-progress button:first-of-type:hover .icon {
+    transform: translateX(-0.17rem);
+  }
+  .scene-progress button:last-of-type:hover .icon {
+    transform: translateX(0.17rem);
+  }
+  .scene-playback button:hover .icon,
+  .film-play:hover .icon,
+  .choices button:hover .icon:first-child {
+    transform: scale(1.13);
+  }
+  .footer-links a:last-child:hover .icon {
+    transform: translateY(-0.22rem);
   }
 }
 @media (prefers-reduced-motion: reduce) {

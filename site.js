@@ -121,7 +121,12 @@
       wide.addEventListener("change", orient);
       orient();
     }
+    let current;
     function activate(index) {
+      if (current === index) return;
+      if (current !== undefined)
+        panels[index].dataset.enter = index > current ? "next" : "previous";
+      current = index;
       buttons.forEach((button, i) => {
         const selected = i === index;
         button.tabIndex = selected ? 0 : -1;
@@ -309,7 +314,8 @@
   const [smaller, larger] = type.querySelectorAll("button");
   let page = 0,
     size = 1;
-  function showPage() {
+  function showPage(direction) {
+    if (direction) pages[page].dataset.enter = direction;
     pages.forEach((p, i) => {
       p.hidden = page !== i;
     });
@@ -325,11 +331,11 @@
   }
   prev.addEventListener("click", () => {
     --page;
-    showPage();
+    showPage("previous");
   });
   next.addEventListener("click", () => {
     ++page;
-    showPage();
+    showPage("next");
   });
   smaller.addEventListener("click", () => changeSize(-1));
   larger.addEventListener("click", () => changeSize(1));
