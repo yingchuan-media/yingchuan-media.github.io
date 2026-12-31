@@ -6,11 +6,7 @@
   const skip = overlay.querySelector("button");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const timing = window.yingchuanStartupTiming;
-  const opening = window.yingchuanOpening;
-  if (!context || !timing) {
-    opening?.release();
-    return;
-  }
+  if (!context || !timing) return;
   const TAU = Math.PI * 2;
   const colors = {
     highlight: "#42C7B4",
@@ -688,7 +684,6 @@
     shell.style.opacity = c.exposure;
   }
   function finish() {
-    opening?.release();
     if (!active) return;
     active = false;
     cancelAnimationFrame(frame);
@@ -726,9 +721,8 @@
       finish();
     }
   }
-  function play(automatic = false) {
+  function play() {
     if (active || reduced.matches) return;
-    if (automatic && !opening?.pending) return;
     previousFocus = document.activeElement;
     saved.overflow = document.body.style.overflow;
     active = true;
@@ -743,7 +737,6 @@
     try {
       dimensions();
       render(0);
-      if (automatic) opening.claim();
       skip.focus({ preventScroll: true });
       start = performance.now();
       frame = requestAnimationFrame(tick);
@@ -768,10 +761,7 @@
   function updateMotionPreference() {
     if (reduced.matches) finish();
     replayButtons.forEach((button) => {
-      button.disabled = reduced.matches;
-      button.title = reduced.matches
-        ? "系统已启用减少动态效果"
-        : "重播客户端开屏动画";
+      button.hidden = reduced.matches;
     });
   }
   reduced.addEventListener("change", updateMotionPreference);
@@ -792,14 +782,4 @@
       frame = requestAnimationFrame(tick);
     }
   });
-  if (opening?.pending) {
-    if (document.hidden) {
-      document.addEventListener("visibilitychange", function waitVisible() {
-        if (!document.hidden) {
-          document.removeEventListener("visibilitychange", waitVisible);
-          play(true);
-        }
-      });
-    } else play(true);
-  }
 })();

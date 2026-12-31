@@ -2,3 +2,11 @@ Noto Sans SC variable OpenType/CFF2 font; SIL Open Font License 1.1.
 https://raw.githubusercontent.com/notofonts/noto-cjk/165c01b46ea533872e002e0785ff17e44f6d97d8/Sans/Variable/OTF/Subset/NotoSansSC-VF.otf
 SHA-256: d13ed01ec8aa45d6178999b648e96fb92150683e9f8e2a581f2acf208dcbe44b
 wght: 100..900; family alias: YingChuanSans.
+
+Noto Serif SC, SIL Open Font License 1.1 (OFL-serif.txt).
+https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf
+SHA-256: 050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9
+wght: 590; family alias: YingChuanSerif.
+
+Both fonts are subset to site copy and stored as WOFF2.
+Icons are a subset of @tabler/icons 3.34.1 (MIT, TABLER-LICENSE.txt).
