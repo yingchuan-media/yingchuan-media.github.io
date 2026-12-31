@@ -143,12 +143,35 @@
   const video = document.querySelector("video");
   const audio = document.querySelector("audio");
   const play = document.querySelector(".film-play");
-  video.controls = false;
-  play.hidden = false;
+
+  // Some engines fetch media even with preload="none". Use the ordinary file
+  // link as the source only after a gesture, and restore it on playback error.
+  function prepareSample(media, player) {
+    const link = media.parentElement.querySelector(".media-file");
+    link.hidden = true;
+    player.hidden = false;
+    media.addEventListener(
+      "error",
+      () => {
+        player.hidden = true;
+        media.controls = false;
+        link.textContent = "播放失败，单独打开小样";
+        link.hidden = false;
+      },
+      { once: true },
+    );
+    return () => {
+      if (!media.hasAttribute("src")) media.src = link.href;
+      return media.play();
+    };
+  }
+
+  const playFilm = prepareSample(video, play);
   play.addEventListener("click", async () => {
     try {
-      await video.play();
+      await playFilm();
     } catch {
+      if (video.error) return;
       video.controls = true;
       play.hidden = true;
     }
@@ -162,20 +185,6 @@
     play.hidden = false;
     video.controls = false;
   });
-  for (const media of [audio, video]) {
-    media.addEventListener(
-      "error",
-      () => {
-        const link = document.createElement("a");
-        link.href = media.src;
-        link.className = "inline-link";
-        link.textContent = "播放失败，单独打开小样";
-        if (media === video) play.hidden = true;
-        media.replaceWith(link);
-      },
-      { once: true },
-    );
-  }
   const sleeve = document.querySelector(".record");
   const controls = document.querySelector(".audio-player");
   const [rewind, playMusic, forward] = controls.querySelectorAll("button");
@@ -196,8 +205,7 @@
     message.textContent = "";
   }
   rewind.disabled = forward.disabled = true;
-  audio.controls = false;
-  controls.hidden = false;
+  const playTrack = prepareSample(audio, controls);
   audio.addEventListener("loadedmetadata", () => {
     if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
     seek.max = audio.duration;
@@ -211,13 +219,6 @@
   audio.addEventListener("play", updateAudio);
   audio.addEventListener("playing", updateAudio);
   audio.addEventListener("pause", updateAudio);
-  audio.addEventListener(
-    "error",
-    () => {
-      controls.hidden = true;
-    },
-    { once: true },
-  );
   seek.addEventListener("input", () => {
     audio.currentTime = Number(seek.value);
     updatePosition();
@@ -231,7 +232,7 @@
   playMusic.addEventListener("click", async () => {
     if (!audio.paused) return audio.pause();
     try {
-      await audio.play();
+      await playTrack();
     } catch (error) {
       if (error.name !== "AbortError") message.textContent = "暂时无法播放，请重试";
     }

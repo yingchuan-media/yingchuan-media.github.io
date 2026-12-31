@@ -47,10 +47,10 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=river" />
+    <link rel="stylesheet" href="styles.css?v=river2" />
     <link rel="stylesheet" href="motion.css?v=river" />
     <script src="theme.js?v=river"></script>
-    <script defer src="site.js?v=river"></script>
+    <script defer src="site.js?v=river2"></script>
     <script defer src="releases.js?v=river"></script>
     <script defer src="motion.js?v=river"></script>
     <script defer src="startup-timing.js"></script>
@@ -242,17 +242,14 @@
               <figure id="film" class="demo">
                 <div class="film-screen">
                   <video
-                    controls
                     muted
                     playsinline
                     preload="none"
                     poster="assets/river-poster.webp"
                     aria-label="江上行舟，十四秒无声短片"
                     aria-describedby="film-caption"
-                    src="assets/river.mp4"
-                  >
-                    浏览器无法播放。<a href="assets/river.mp4">打开短片</a>
-                  </video>
+                  ></video>
+                  <a class="inline-link media-file" href="assets/river.mp4">打开短片</a>
                   <button type="button" aria-label="播放江上行舟" class="film-play" hidden>
                     <svg class="icon" aria-hidden="true" width="24" height="24">
                       <use href="assets/icons.svg#player-play"></use>
@@ -279,14 +276,8 @@
                   <div class="track">
                     <p>映川原创</p>
                     <h3>极光来信</h3>
-                    <audio
-                      controls
-                      preload="none"
-                      aria-label="极光来信，三十秒器乐曲"
-                      src="assets/night.m4a"
-                    >
-                      浏览器无法播放。<a href="assets/night.m4a">打开乐曲</a>
-                    </audio>
+                    <audio preload="none" aria-label="极光来信，三十秒器乐曲"></audio>
+                    <a class="inline-link media-file" href="assets/night.m4a">打开乐曲</a>
                     <div class="audio-player" hidden>
                       <div class="sound-time"><span>0:00</span><span>0:30</span></div>
                       <input

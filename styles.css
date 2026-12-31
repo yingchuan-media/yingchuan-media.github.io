@@ -751,6 +751,7 @@ svg.icon {
   position: absolute;
   inset: 0;
   justify-content: center;
+  background: #07161985;
   color: white;
 }
 .music-screen {
@@ -812,11 +813,11 @@ svg.icon {
   margin-bottom: 6px;
   font-size: 0.86rem;
 }
-.track audio {
-  color-scheme: dark;
-  display: block;
-  width: 100%;
-  margin-top: 28px;
+.track .media-file {
+  color: var(--film-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: 12px;
 }
 .audio-player {
   --progress: 0%;
@@ -1845,9 +1846,6 @@ details p {
   }
   .record {
     width: 30%;
-  }
-  .track audio {
-    margin-top: 12px;
   }
   .audio-player {
     margin-top: 7px;

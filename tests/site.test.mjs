@@ -31,6 +31,17 @@ test("Navigation and accessible controls point to unique elements", () => {
   }
 });
 
+test("Media stays on direct file links until the visitor chooses to play", () => {
+  for (const [tag, file] of [
+    ["video", "assets/river.mp4"],
+    ["audio", "assets/night.m4a"],
+  ]) {
+    const markup = html.match(new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}>`))[0];
+    assert.doesNotMatch(markup, /\bsrc=|<source\b/);
+    assert.ok(html.includes(`class="inline-link media-file" href="${file}"`));
+  }
+});
+
 test("Both pages use existing local assets and icon symbols", () => {
   const icons = read("assets/icons.svg");
   const origin = "https://yingchuan-media.github.io/";
