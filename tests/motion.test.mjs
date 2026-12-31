@@ -31,7 +31,7 @@ function player({ reduced = false, saveData = false } = {}) {
   };
   const ring = element();
   const button = () => {
-    const icon = element({ href: "icons.svg#player-play" });
+    const icon = element({ href: "#icon-player-play" });
     return element({ querySelector: (selector) => (selector === "use" ? icon : ring) });
   };
   const play = button();
@@ -91,6 +91,17 @@ function player({ reduced = false, saveData = false } = {}) {
   });
   return { video, play, sound, document, sample, ring, scenes, pictures };
 }
+
+test("Playback and mute toggles keep using the inline icons", () => {
+  const { play, sound, video } = player();
+  assert.equal(play.querySelector("use").href, "#icon-player-pause");
+  assert.equal(sound.querySelector("use").href, "#icon-volume-off");
+  sound.emit("click");
+  video.emit("volumechange");
+  assert.equal(sound.querySelector("use").href, "#icon-volume");
+  play.emit("click");
+  assert.equal(play.querySelector("use").href, "#icon-player-play");
+});
 
 test("Rapid scene changes keep the original fade and only load the final selection", () => {
   const { video, scenes, pictures } = player();

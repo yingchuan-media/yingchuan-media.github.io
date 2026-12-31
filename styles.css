@@ -70,6 +70,10 @@
 [hidden] {
   display: none !important;
 }
+.icon-sprite {
+  position: absolute;
+  pointer-events: none;
+}
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav);
@@ -262,7 +266,7 @@ svg.icon {
   font-weight: 650;
   white-space: nowrap;
 }
-.wordmark img {
+.wordmark :is(img, svg) {
   width: 2.3125rem;
   height: 2.3125rem;
   margin-left: -0.1875rem;
@@ -1588,7 +1592,7 @@ details p a {
     font-size: 1.28rem;
     gap: 6px;
   }
-  .wordmark img {
+  .wordmark :is(img, svg) {
     width: 31px;
     height: 31px;
   }
@@ -1882,11 +1886,6 @@ details p a {
     font-size: 0.86rem;
     padding-inline: 15px;
   }
-  .header-download .icon,
-  .choices .icon,
-  .scene-options .icon {
-    display: none;
-  }
   .platforms {
     gap: 6px;
   }
@@ -1949,6 +1948,14 @@ details p a {
     display: none;
   }
 }
+@container (max-width: 44rem) {
+  .scene-progress span {
+    display: none;
+  }
+  .scene-progress::before {
+    margin-inline: 0.5rem;
+  }
+}
 @container (max-width: 36rem) {
   .scene-progress {
     display: none;
@@ -1994,21 +2001,30 @@ details p a {
     padding-block: 10px;
   }
 }
+@container (max-width: 26rem) {
+  .scene-options {
+    gap: min(4cqi, 16px);
+  }
+  .scene-options button {
+    gap: 4px;
+    padding-inline: 0;
+  }
+}
 @container (max-width: 23rem) {
-  .wordmark img {
+  .wordmark :is(img, svg) {
     width: 31px;
     height: 31px;
   }
   .header-download {
-    padding: 5px 13px;
+    padding: 5px 9px;
     min-height: 38px;
-    margin-left: 6px;
+    margin-left: 2px;
   }
-  .header-actions .header-tool:first-child,
-  .header-download .icon,
-  .choices .icon,
-  .scene-options .icon {
+  .header-actions .header-tool:first-child {
     display: none;
+  }
+  .choices button {
+    gap: 4px;
   }
   .header nav {
     gap: 4px 12px;
@@ -2018,6 +2034,11 @@ details p a {
   }
   .platforms button {
     font-size: 0.72rem;
+  }
+}
+@container (max-width: 20rem) {
+  .choices .measure {
+    display: none;
   }
 }
 @container (max-width: 17.5rem) {
@@ -2046,10 +2067,8 @@ details p a {
   .landscapes::after {
     background: linear-gradient(#03111296, transparent 35%, transparent 56%, var(--film-bg));
   }
-  .choices .measure {
-    display: none;
-  }
   .choices button {
+    flex-direction: column;
     text-wrap: balance;
   }
   .platforms {
@@ -2072,6 +2091,9 @@ details p a {
   }
 }
 @container (max-width: 12rem) {
+  .choices {
+    gap: 4px;
+  }
   .header-download {
     padding-inline: 8px;
     margin-left: 0;

@@ -10,6 +10,7 @@
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="theme-color" content="#091517" />
+    <script src="theme.js?v=home"></script>
     <title>映川 YingChuan · 跨端影音与阅读客户端</title>
     <meta
       name="description"
@@ -47,25 +48,265 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=devices" />
+    <link rel="stylesheet" href="styles.css?v=inline-icons" />
     <link rel="stylesheet" href="devices.css?v=zoom" />
     <link rel="stylesheet" href="market.css?v=market" />
     <link rel="stylesheet" href="motion.css?v=market" />
-    <script src="theme.js?v=zoom"></script>
     <script defer src="site.js?v=market"></script>
     <script defer src="releases.js?v=river"></script>
-    <script defer src="motion.js?v=market"></script>
+    <script defer src="motion.js?v=inline-icons"></script>
     <script defer src="devices.js?v=zoom"></script>
-    <script type="module" src="market.js?v=market"></script>
+    <script type="module" src="market.js?v=inline-icons"></script>
   </head>
   <body>
+    <!-- Keep the controls available without a second request. IDs are scoped away from page anchors. -->
+    <!-- prettier-ignore -->
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <symbol id="icon-mark" viewBox="0 0 128 128" fill="#17a99b">
+        <g transform="translate(-2 0)"><path fill="#42C7B4" d="M30 18 H40 Q42.6 18 43.1 20.6 C48.7 51.3 43.6 86.5 27.2 110.5 Q26.1 112 24.3 112 H13.8 Q10.6 112 12.4 109.1 C29 84.8 34.2 51.2 27.4 21.7 Q26.6 18 30 18 Z"/><rect x="57" y="25" width="16" height="80" rx="3"/><path d="M95 21.5 Q95 18.8 97.6 18.2 L107.6 16 Q111 15.2 111 18.8 V109 Q111 112 108 112 H98 Q95 112 95 109 Z"/></g>
+      </symbol>
+      <!-- Tabler Icons 3.34.1, MIT. See assets/TABLER-LICENSE.txt. -->
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M5 12l14 0" />
+        <path d="M5 12l6 6" />
+        <path d="M5 12l6 -6" />
+      </symbol>
+      <symbol id="icon-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M5 12l14 0" />
+        <path d="M13 18l6 -6" />
+        <path d="M13 6l6 6" />
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 5l0 14" />
+        <path d="M18 11l-6 -6" />
+        <path d="M6 11l6 -6" />
+      </symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M17 7l-10 10" />
+        <path d="M8 7l9 0l0 9" />
+      </symbol>
+      <symbol id="icon-book-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z" />
+        <path d="M19 16h-12a2 2 0 0 0 -2 2" />
+        <path d="M9 8h6" />
+      </symbol>
+      <symbol id="icon-brand-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M4 10l0 6" />
+        <path d="M20 10l0 6" />
+        <path d="M7 9h10v8a1 1 0 0 1 -1 1h-8a1 1 0 0 1 -1 -1v-8a5 5 0 0 1 10 0" />
+        <path d="M8 3l1 2" />
+        <path d="M16 3l-1 2" />
+        <path d="M9 18l0 3" />
+        <path d="M15 18l0 3" />
+      </symbol>
+      <symbol id="icon-brand-apple" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M15.079 5.999l.239 .012c1.43 .097 3.434 1.013 4.508 2.586a1 1 0 0 1 -.344 1.44c-.05 .028 -.372 .158 -.497 .217a4.15 4.15 0 0 0 -.722 .431c-.614 .461 -.948 1.009 -.942 1.694c.01 .885 .339 1.454 .907 1.846c.208 .143 .436 .253 .666 .33c.126 .043 .426 .116 .444 .122a1 1 0 0 1 .662 .942c0 2.621 -3.04 6.381 -5.286 6.381c-.79 0 -1.272 -.091 -1.983 -.315l-.098 -.031c-.463 -.146 -.702 -.192 -1.133 -.192c-.52 0 -.863 .06 -1.518 .237l-.197 .053c-.575 .153 -.964 .226 -1.5 .248c-2.749 0 -5.285 -5.093 -5.285 -9.072c0 -3.87 1.786 -6.92 5.286 -6.92c.297 0 .598 .045 .909 .128c.403 .107 .774 .26 1.296 .508c.787 .374 .948 .44 1.009 .44h.016c.03 -.003 .128 -.047 1.056 -.457c1.061 -.467 1.864 -.685 2.746 -.616l-.24 -.012z" />
+        <path d="M14 1a1 1 0 0 1 1 1a3 3 0 0 1 -3 3a1 1 0 0 1 -1 -1a3 3 0 0 1 3 -3z" />
+      </symbol>
+      <symbol id="icon-brand-github" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M5.315 2.1c.791 -.113 1.9 .145 3.333 .966l.272 .161l.16 .1l.397 -.083a13.3 13.3 0 0 1 4.59 -.08l.456 .08l.396 .083l.161 -.1c1.385 -.84 2.487 -1.17 3.322 -1.148l.164 .008l.147 .017l.076 .014l.05 .011l.144 .047a1 1 0 0 1 .53 .514a5.2 5.2 0 0 1 .397 2.91l-.047 .267l-.046 .196l.123 .163c.574 .795 .93 1.728 1.03 2.707l.023 .295l.007 .272c0 3.855 -1.659 5.883 -4.644 6.68l-.245 .061l-.132 .029l.014 .161l.008 .157l.004 .365l-.002 .213l-.003 3.834a1 1 0 0 1 -.883 .993l-.117 .007h-6a1 1 0 0 1 -.993 -.883l-.007 -.117v-.734c-1.818 .26 -3.03 -.424 -4.11 -1.878l-.535 -.766c-.28 -.396 -.455 -.579 -.589 -.644l-.048 -.019a1 1 0 0 1 .564 -1.918c.642 .188 1.074 .568 1.57 1.239l.538 .769c.76 1.079 1.36 1.459 2.609 1.191l.001 -.678l-.018 -.168a5.03 5.03 0 0 1 -.021 -.824l.017 -.185l.019 -.12l-.108 -.024c-2.976 -.71 -4.703 -2.573 -4.875 -6.139l-.01 -.31l-.004 -.292a5.6 5.6 0 0 1 .908 -3.051l.152 -.222l.122 -.163l-.045 -.196a5.2 5.2 0 0 1 .145 -2.642l.1 -.282l.106 -.253a1 1 0 0 1 .529 -.514l.144 -.047l.154 -.03z" />
+      </symbol>
+      <symbol id="icon-brand-windows" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M21 13v5c0 1.57 -1.248 2.832 -2.715 2.923l-.113 .003l-.042 .018a1 1 0 0 1 -.336 .056l-.118 -.008l-4.676 -.585v-7.407zm-10 0v7.157l-5.3 -.662c-1.514 -.151 -2.7 -1.383 -2.7 -2.895v-3.6zm0 -9.158v7.158h-8v-3.6c0 -1.454 1.096 -2.648 2.505 -2.87zm10 2.058v5.1h-8v-7.409l4.717 -.589c1.759 -.145 3.283 1.189 3.283 2.898" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M5 12l5 5l10 -10" />
+      </symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M6 9l6 6l6 -6" />
+      </symbol>
+      <symbol id="icon-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878" />
+      </symbol>
+      <symbol id="icon-device-desktop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z" />
+        <path d="M7 20h10" />
+        <path d="M9 16v4" />
+        <path d="M15 16v4" />
+      </symbol>
+      <symbol id="icon-device-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14z" />
+        <path d="M11 4h2" />
+        <path d="M12 17v.01" />
+      </symbol>
+      <symbol id="icon-device-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
+        <path d="M16 3l-4 4l-4 -4" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+        <path d="M7 11l5 5l5 -5" />
+        <path d="M12 4l0 12" />
+      </symbol>
+      <symbol id="icon-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M4 13m0 2a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2z" />
+        <path d="M15 13m0 2a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2z" />
+        <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
+      </symbol>
+      <symbol id="icon-menu-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M4 6l16 0" />
+        <path d="M4 12l16 0" />
+        <path d="M4 18l16 0" />
+      </symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M5 12l14 0" />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+      </symbol>
+      <symbol id="icon-movie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+        <path d="M8 4l0 16" />
+        <path d="M16 4l0 16" />
+        <path d="M4 8l4 0" />
+        <path d="M4 16l4 0" />
+        <path d="M4 12l16 0" />
+        <path d="M16 8l4 0" />
+        <path d="M16 16l4 0" />
+      </symbol>
+      <symbol id="icon-player-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M9 4h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h2a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2z" />
+        <path d="M17 4h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h2a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2z" />
+      </symbol>
+      <symbol id="icon-player-play" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+        <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 5l0 14" />
+        <path d="M5 12l14 0" />
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" />
+        <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+      </symbol>
+      <symbol id="icon-rewind-backward-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M15 18a6 6 0 1 0 0 -12h-11" />
+        <path d="M7 9l-3 -3l3 -3" />
+        <path d="M8 20h2a1 1 0 0 0 1 -1v-1a1 1 0 0 0 -1 -1h-2v-3h3" />
+      </symbol>
+      <symbol id="icon-rewind-forward-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M9 18a6 6 0 1 1 0 -12h11" />
+        <path d="M13 20h2a1 1 0 0 0 1 -1v-1a1 1 0 0 0 -1 -1h-2v-3h3" />
+        <path d="M17 9l3 -3l-3 -3" />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+        <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+      </symbol>
+      <symbol id="icon-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M15 8a5 5 0 0 1 0 8" />
+        <path d="M17.7 5a9 9 0 0 1 0 14" />
+        <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" />
+      </symbol>
+      <symbol id="icon-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464" />
+        <path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615" />
+        <path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664" />
+        <path d="M3 3l18 18" />
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M18 6l-12 12" />
+        <path d="M6 6l12 12" />
+      </symbol>
+      <symbol id="icon-brand-bilibili" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 10a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4v-6z" />
+        <path d="M8 3l2 3" />
+        <path d="M16 3l-2 3" />
+        <path d="M9 13v-2" />
+        <path d="M15 11v2" />
+      </symbol>
+      <symbol id="icon-brand-google-drive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 10l-6 10l-3 -5l6 -10z" />
+        <path d="M9 15h12l-3 5h-12" />
+        <path d="M15 15l-6 -10h6l6 10z" />
+      </symbol>
+      <symbol id="icon-brand-onedrive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M18.456 10.45a6.45 6.45 0 0 0 -12 -2.151a4.857 4.857 0 0 0 -4.44 5.241a4.856 4.856 0 0 0 5.236 4.444h10.751a3.771 3.771 0 0 0 3.99 -3.54a3.772 3.772 0 0 0 -3.538 -3.992z" />
+      </symbol>
+      <symbol id="icon-brand-qq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M6 9.748a14.716 14.716 0 0 0 11.995 -.052c.275 -9.236 -11.104 -11.256 -11.995 .052z" />
+        <path d="M18 10c.984 2.762 1.949 4.765 2 7.153c.014 .688 -.664 1.346 -1.184 .303c-.346 -.696 -.952 -1.181 -1.816 -1.456" />
+        <path d="M17 16c.031 1.831 .147 3.102 -1 4" />
+        <path d="M8 20c-1.099 -.87 -.914 -2.24 -1 -4" />
+        <path d="M6 10c-.783 2.338 -1.742 4.12 -1.968 6.43c-.217 2.227 .716 1.644 1.16 .917c.296 -.487 .898 -.934 1.808 -1.347" />
+        <path d="M15.898 13l-.476 -2" />
+        <path d="M8 20l-1.5 1c-.5 .5 -.5 1 .5 1h10c1 0 1 -.5 .5 -1l-1.5 -1" />
+        <path d="M13.75 7m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+        <path d="M10.25 7m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+      </symbol>
+      <symbol id="icon-brand-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z" />
+      </symbol>
+      <symbol id="icon-brand-twitch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M4 5v11a1 1 0 0 0 1 1h2v4l4 -4h5.584c.266 0 .52 -.105 .707 -.293l2.415 -2.414c.187 -.188 .293 -.442 .293 -.708v-8.585a1 1 0 0 0 -1 -1h-14a1 1 0 0 0 -1 1z" />
+        <path d="M16 8l0 4" />
+        <path d="M12 8l0 4" />
+      </symbol>
+      <symbol id="icon-brand-wikipedia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 4.984h2" />
+        <path d="M8 4.984h2.5" />
+        <path d="M14.5 4.984h2.5" />
+        <path d="M22 4.984h-2" />
+        <path d="M4 4.984l5.455 14.516l6.545 -14.516" />
+        <path d="M9 4.984l6 14.516l6 -14.516" />
+      </symbol>
+      <symbol id="icon-brand-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" />
+        <path d="M10 9l5 3l-5 3z" />
+      </symbol>
+      <symbol id="icon-broadcast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M18.364 19.364a9 9 0 1 0 -12.728 0" />
+        <path d="M15.536 16.536a5 5 0 1 0 -7.072 0" />
+        <path d="M12 13m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+      </symbol>
+      <symbol id="icon-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M9 6l6 6l-6 6" />
+      </symbol>
+      <symbol id="icon-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.621 -2.333 5.588c0 3.704 3.134 6.706 7 6.706s7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235" />
+      </symbol>
+      <symbol id="icon-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+        <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+        <path d="M9 17v-13h10v13" />
+        <path d="M9 8h10" />
+      </symbol>
+      <symbol id="icon-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M15 8h.01" />
+        <path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z" />
+        <path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5" />
+        <path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3" />
+      </symbol>
+      <symbol id="icon-rss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <path d="M4 11a9 9 0 0 1 9 9" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+        <path d="M21 21l-6 -6" />
+      </symbol>
+      <symbol id="icon-stack-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M12 4l-8 4l8 4l8 -4l-8 -4" />
+        <path d="M4 12l8 4l8 -4" />
+        <path d="M4 16l8 4l8 -4" />
+      </symbol>
+      <symbol id="icon-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4" />
+        <path d="M14.5 5.5l4 4" />
+        <path d="M12 8l-5 -5l-4 4l5 5" />
+        <path d="M7 8l-1.5 1.5" />
+        <path d="M16 12l5 5l-4 4l-5 -5" />
+        <path d="M16 17l-1.5 1.5" />
+      </symbol>
+    </svg>
     <a href="#main" class="skip-link">跳到正文</a>
     <div id="website-shell">
       <header class="header">
         <div class="header-inner wrap">
           <a href="#main" class="wordmark" aria-label="映川首页"
-            ><img src="assets/mark.svg" width="37" height="37" alt="" /><span>映川</span
-            ><span class="wordmark-en">YingChuan</span></a
+            ><svg width="37" height="37" aria-hidden="true"><use href="#icon-mark"></use></svg
+            ><span>映川</span><span class="wordmark-en">YingChuan</span></a
           >
           <nav aria-label="主导航" id="navigation">
             <a href="#experience">体验</a>
@@ -80,7 +321,7 @@
               title="GitHub"
               class="header-tool"
               ><svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=market#brand-github"></use></svg
+                <use href="#icon-brand-github"></use></svg
             ></a>
             <div class="theme-picker" hidden>
               <button
@@ -92,38 +333,38 @@
                 aria-controls="theme-menu"
               >
                 <svg class="icon" aria-hidden="true" width="22" height="22">
-                  <use href="assets/icons.svg?v=market#sun"></use>
+                  <use href="#icon-sun"></use>
                 </svg>
                 <svg class="icon chevron" aria-hidden="true" width="14" height="14">
-                  <use href="assets/icons.svg?v=market#chevron-down"></use>
+                  <use href="#icon-chevron-down"></use>
                 </svg>
               </button>
               <div id="theme-menu" role="menu" aria-label="网站主题" hidden>
                 <button type="button" role="menuitemradio" data-value="system" tabindex="-1">
                   <svg class="icon" aria-hidden="true">
-                    <use href="assets/icons.svg?v=market#device-desktop"></use>
+                    <use href="#icon-device-desktop"></use>
                   </svg>
                   跟随系统
                   <svg class="icon check" aria-hidden="true">
-                    <use href="assets/icons.svg?v=market#check"></use>
+                    <use href="#icon-check"></use>
                   </svg>
                 </button>
                 <button type="button" role="menuitemradio" data-value="light" tabindex="-1">
                   <svg class="icon" aria-hidden="true">
-                    <use href="assets/icons.svg?v=market#sun"></use>
+                    <use href="#icon-sun"></use>
                   </svg>
                   浅色
                   <svg class="icon check" aria-hidden="true">
-                    <use href="assets/icons.svg?v=market#check"></use>
+                    <use href="#icon-check"></use>
                   </svg>
                 </button>
                 <button type="button" role="menuitemradio" data-value="dark" tabindex="-1">
                   <svg class="icon" aria-hidden="true">
-                    <use href="assets/icons.svg?v=market#moon"></use>
+                    <use href="#icon-moon"></use>
                   </svg>
                   深色
                   <svg class="icon check" aria-hidden="true">
-                    <use href="assets/icons.svg?v=market#check"></use>
+                    <use href="#icon-check"></use>
                   </svg>
                 </button>
               </div>
@@ -131,7 +372,7 @@
             <a class="header-download" href="#download"
               >下载映川
               <svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=market#download"></use></svg
+                <use href="#icon-download"></use></svg
             ></a>
             <button
               class="header-tool menu-button"
@@ -142,9 +383,9 @@
               hidden
             >
               <svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=market#menu-2"></use></svg
+                <use href="#icon-menu-2"></use></svg
               ><svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=market#x"></use>
+                <use href="#icon-x"></use>
               </svg>
             </button>
           </div>
@@ -206,7 +447,7 @@
               <div class="hero-actions">
                 <a href="#download" class="button" id="platform-download"
                   ><svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#download"></use></svg
+                    <use href="#icon-download"></use></svg
                   ><span>下载映川</span></a
                 >
               </div>
@@ -214,31 +455,31 @@
                 ><span>v<span data-release-version>0.2.1</span></span
                 ><span class="divider"></span>全部平台与安装说明
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#arrow-up-right"></use></svg
+                  <use href="#icon-arrow-up-right"></use></svg
               ></a>
             </div>
             <div class="scenes" hidden>
               <div class="scene-options" role="group" aria-label="切换首页场景">
                 <button type="button" aria-pressed="true">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#movie"></use></svg
+                    <use href="#icon-movie"></use></svg
                   >观影
                 </button>
                 <button type="button" aria-pressed="false">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#headphones"></use></svg
+                    <use href="#icon-headphones"></use></svg
                   >听歌
                 </button>
                 <button type="button" aria-pressed="false">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#book-2"></use></svg
+                    <use href="#icon-book-2"></use></svg
                   >阅读
                 </button>
               </div>
               <div class="scene-playback" role="group" aria-label="背景视频">
                 <button type="button" class="scene-sound" aria-label="开启背景声音">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#volume-off"></use>
+                    <use href="#icon-volume-off"></use>
                   </svg>
                 </button>
                 <button type="button" class="scene-play" aria-label="播放背景视频">
@@ -254,7 +495,7 @@
                     />
                   </svg>
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#player-play"></use>
+                    <use href="#icon-player-play"></use>
                   </svg>
                 </button>
               </div>
@@ -262,12 +503,12 @@
                 <span aria-hidden="true"><b>01</b> / 03</span>
                 <button type="button" aria-label="上一个场景">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#arrow-left"></use>
+                    <use href="#icon-arrow-left"></use>
                   </svg>
                 </button>
                 <button type="button" aria-label="下一个场景">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#arrow-right"></use>
+                    <use href="#icon-arrow-right"></use>
                   </svg>
                 </button>
               </div>
@@ -284,26 +525,26 @@
             <div data-tabs class="choices" aria-label="选择体验" hidden>
               <button type="button" aria-controls="film">
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#movie"></use></svg
+                  <use href="#icon-movie"></use></svg
                 ><span>看<span class="measure">一段</span>短片</span
                 ><svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#arrow-right"></use>
+                  <use href="#icon-arrow-right"></use>
                 </svg>
               </button>
               <button type="button" aria-controls="song">
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#headphones"></use></svg
+                  <use href="#icon-headphones"></use></svg
                 ><span>听<span class="measure">一首</span>曲子</span
                 ><svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#arrow-right"></use>
+                  <use href="#icon-arrow-right"></use>
                 </svg>
               </button>
               <button type="button" aria-controls="story">
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#book-2"></use></svg
+                  <use href="#icon-book-2"></use></svg
                 ><span>读<span class="measure">一篇</span>小记</span
                 ><svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#arrow-right"></use>
+                  <use href="#icon-arrow-right"></use>
                 </svg>
               </button>
             </div>
@@ -321,7 +562,7 @@
                   <a class="inline-link media-file" href="assets/river.mp4">打开短片</a>
                   <button type="button" aria-label="播放江上行舟" class="film-play" hidden>
                     <svg class="icon" aria-hidden="true" width="24" height="24">
-                      <use href="assets/icons.svg?v=market#player-play"></use>
+                      <use href="#icon-player-play"></use>
                     </svg>
                   </button>
                 </div>
@@ -362,19 +603,19 @@
                       <div class="sound-keys">
                         <button type="button" aria-label="后退 5 秒">
                           <svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=market#rewind-backward-5"></use>
+                            <use href="#icon-rewind-backward-5"></use>
                           </svg>
                         </button>
                         <button type="button" aria-label="播放极光来信" class="toggle-sound">
                           <svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=market#player-play"></use></svg
+                            <use href="#icon-player-play"></use></svg
                           ><svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=market#player-pause"></use>
+                            <use href="#icon-player-pause"></use>
                           </svg>
                         </button>
                         <button type="button" aria-label="前进 5 秒">
                           <svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=market#rewind-forward-5"></use>
+                            <use href="#icon-rewind-forward-5"></use>
                           </svg>
                         </button>
                       </div>
@@ -403,12 +644,12 @@
                       <div class="type-controls" hidden>
                         <button aria-label="减小字号" type="button">
                           A<svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=market#minus"></use>
+                            <use href="#icon-minus"></use>
                           </svg>
                         </button>
                         <button aria-label="增大字号" type="button">
                           A<svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=market#plus"></use>
+                            <use href="#icon-plus"></use>
                           </svg>
                         </button>
                       </div>
@@ -427,12 +668,12 @@
                     <div class="page-turn" hidden>
                       <button type="button" aria-label="上一页">
                         <svg class="icon" aria-hidden="true" width="24" height="24">
-                          <use href="assets/icons.svg?v=market#arrow-left"></use>
+                          <use href="#icon-arrow-left"></use>
                         </svg></button
                       ><span>1 / 3</span
                       ><button type="button" aria-label="下一页">
                         <svg class="icon" aria-hidden="true" width="24" height="24">
-                          <use href="assets/icons.svg?v=market#arrow-right"></use>
+                          <use href="#icon-arrow-right"></use>
                         </svg>
                       </button>
                     </div>
@@ -481,7 +722,7 @@
                   ></video>
                   <span class="mini-film"
                     ><svg class="icon" aria-hidden="true" width="24" height="24">
-                      <use href="assets/icons.svg?v=market#movie"></use></svg
+                      <use href="#icon-movie"></use></svg
                     >江上行舟</span
                   >
                   <span class="mini-timeline"
@@ -490,7 +731,7 @@
                   >
                   <span class="device-expand"
                     ><svg class="icon" aria-hidden="true" width="24" height="24">
-                      <use href="assets/icons.svg?v=market#arrow-up-right"></use></svg
+                      <use href="#icon-arrow-up-right"></use></svg
                   ></span>
                 </span>
               </button>
@@ -526,7 +767,7 @@
                   ></span>
                   <span class="device-expand"
                     ><svg class="icon" aria-hidden="true" width="24" height="24">
-                      <use href="assets/icons.svg?v=market#arrow-up-right"></use></svg
+                      <use href="#icon-arrow-up-right"></use></svg
                   ></span>
                 </span>
               </button>
@@ -559,12 +800,12 @@
                   <span class="mini-book">秋山小记</span
                   ><span class="mini-page"
                     ><svg class="icon" aria-hidden="true" width="24" height="24">
-                      <use href="assets/icons.svg?v=market#book-2"></use></svg
+                      <use href="#icon-book-2"></use></svg
                     ><span>1 / 3</span></span
                   >
                   <span class="device-expand"
                     ><svg class="icon" aria-hidden="true" width="24" height="24">
-                      <use href="assets/icons.svg?v=market#arrow-up-right"></use></svg
+                      <use href="#icon-arrow-up-right"></use></svg
                   ></span>
                 </span>
               </button>
@@ -573,9 +814,9 @@
               <span>点选屏幕，放大体验</span>
               <button type="button" class="preview-toggle" hidden>
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#player-pause"></use></svg
+                  <use href="#icon-player-pause"></use></svg
                 ><svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#player-play"></use></svg
+                  <use href="#icon-player-play"></use></svg
                 ><span>暂停预览</span>
               </button>
             </div>
@@ -585,23 +826,23 @@
                 <div class="viewer-choices" role="group" aria-label="选择设备">
                   <button type="button" data-view="monitor" aria-pressed="false">
                     <svg class="icon" aria-hidden="true" width="24" height="24">
-                      <use href="assets/icons.svg?v=market#movie"></use></svg
+                      <use href="#icon-movie"></use></svg
                     >电脑
                   </button>
                   <button type="button" data-view="tablet" aria-pressed="false">
                     <svg class="icon" aria-hidden="true" width="24" height="24">
-                      <use href="assets/icons.svg?v=market#headphones"></use></svg
+                      <use href="#icon-headphones"></use></svg
                     >平板
                   </button>
                   <button type="button" data-view="phone" aria-pressed="false">
                     <svg class="icon" aria-hidden="true" width="24" height="24">
-                      <use href="assets/icons.svg?v=market#book-2"></use></svg
+                      <use href="#icon-book-2"></use></svg
                     >手机
                   </button>
                 </div>
                 <button type="button" class="viewer-close" aria-label="关闭体验">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#x"></use>
+                    <use href="#icon-x"></use>
                   </svg>
                 </button>
               </div>
@@ -612,9 +853,9 @@
                 <span role="status"></span>
                 <button type="button" class="backdrop-toggle" hidden>
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#player-pause"></use></svg
+                    <use href="#icon-player-pause"></use></svg
                   ><svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#player-play"></use></svg
+                    <use href="#icon-player-play"></use></svg
                   ><span>暂停背景</span>
                 </button>
               </div>
@@ -622,7 +863,7 @@
             <div class="functions">
               <article>
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#device-tv"></use>
+                  <use href="#icon-device-tv"></use>
                 </svg>
                 <div>
                   <h3>选集、续播和投屏</h3>
@@ -634,7 +875,7 @@
               </article>
               <article>
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#headphones"></use>
+                  <use href="#icon-headphones"></use>
                 </svg>
                 <div>
                   <h3>听歌与读书</h3>
@@ -646,7 +887,7 @@
               </article>
               <article>
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#cloud"></use>
+                  <use href="#icon-cloud"></use>
                 </svg>
                 <div>
                   <h3>连接个人媒体库</h3>
@@ -658,7 +899,7 @@
               </article>
               <article>
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#refresh"></use>
+                  <use href="#icon-refresh"></use>
                 </svg>
                 <div>
                   <h3>备份与跨端同步</h3>
@@ -681,7 +922,7 @@
             <div class="market-tools" hidden>
               <div class="market-search" role="search" aria-label="市场">
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#search"></use>
+                  <use href="#icon-search"></use>
                 </svg>
                 <input
                   type="search"
@@ -692,7 +933,7 @@
                 />
                 <button type="button" aria-label="清空搜索" hidden>
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#x"></use>
+                    <use href="#icon-x"></use>
                   </svg>
                 </button>
               </div>
@@ -711,7 +952,7 @@
                   <option value="public">公共来源</option>
                 </select>
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#chevron-down"></use>
+                  <use href="#icon-chevron-down"></use>
                 </svg>
               </div>
             </div>
@@ -732,18 +973,18 @@
               <div class="market-pager" role="group" aria-label="市场翻页">
                 <button type="button" aria-label="市场上一页" aria-controls="market-list">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#arrow-left"></use>
+                    <use href="#icon-arrow-left"></use>
                   </svg>
                 </button>
                 <div class="market-select">
                   <select aria-label="市场页码" aria-controls="market-list"></select>
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#chevron-down"></use>
+                    <use href="#icon-chevron-down"></use>
                   </svg>
                 </div>
                 <button type="button" aria-label="市场下一页" aria-controls="market-list">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#arrow-right"></use>
+                    <use href="#icon-arrow-right"></use>
                   </svg>
                 </button>
               </div>
@@ -754,9 +995,9 @@
             aria-labelledby="market-item-title"
             aria-describedby="market-description"
           >
-            <button type="button" aria-label="关闭详情" autofocus>
+            <button type="button" aria-label="关闭详情">
               <svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=market#x"></use>
+                <use href="#icon-x"></use>
               </svg>
             </button>
             <div class="market-identity">
@@ -785,7 +1026,7 @@
         </section>
 
         <section class="section downloads" id="download" aria-labelledby="download-title">
-          <div class="wrap">
+          <div class="wrap" id="install">
             <div class="download-heading">
               <h2 id="download-title">下载映川</h2>
               <p class="version-line">
@@ -795,7 +1036,7 @@
                   data-release-page
                   >发布说明
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#arrow-up-right"></use></svg
+                    <use href="#icon-arrow-up-right"></use></svg
                 ></a>
               </p>
             </div>
@@ -803,22 +1044,22 @@
               <div data-tabs class="platforms" aria-label="选择下载平台" hidden>
                 <button type="button" aria-controls="windows">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#brand-windows"></use></svg
+                    <use href="#icon-brand-windows"></use></svg
                   >Windows
                 </button>
                 <button type="button" aria-controls="macos">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#brand-apple"></use></svg
+                    <use href="#icon-brand-apple"></use></svg
                   >macOS
                 </button>
                 <button type="button" aria-controls="android">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#brand-android"></use></svg
+                    <use href="#icon-brand-android"></use></svg
                   >Android / TV
                 </button>
                 <button type="button" aria-controls="ios">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#device-mobile"></use></svg
+                    <use href="#icon-device-mobile"></use></svg
                   >iOS / iPadOS
                 </button>
               </div>
@@ -838,7 +1079,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-windows-x64-setup.exe"
                       ><span>安装版 EXE</span><small>68.7 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=market#download"></use></svg
+                        <use href="#icon-download"></use></svg
                     ></a>
                     <a
                       class="package"
@@ -846,7 +1087,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/yingchuan-0.2.1-windows-x64.exe"
                       ><span>单文件便携版 EXE</span><small>96.4 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=market#download"></use></svg
+                        <use href="#icon-download"></use></svg
                     ></a>
                     <a
                       class="package"
@@ -854,7 +1095,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-windows-x64.zip"
                       ><span>完整便携包 ZIP</span><small>96.2 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=market#download"></use></svg
+                        <use href="#icon-download"></use></svg
                     ></a>
                   </div>
                 </div>
@@ -873,7 +1114,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-macos-arm64.dmg"
                       ><span>Apple 芯片 DMG</span><small>71.0 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=market#download"></use></svg
+                        <use href="#icon-download"></use></svg
                     ></a>
                     <a
                       class="package"
@@ -881,7 +1122,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-macos-x86_64.dmg"
                       ><span>Intel 芯片 DMG</span><small>71.4 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=market#download"></use></svg
+                        <use href="#icon-download"></use></svg
                     ></a>
                   </div>
                 </div>
@@ -900,7 +1141,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-android.apk"
                       ><span>Android / TV APK</span><small>63.4 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=market#download"></use></svg
+                        <use href="#icon-download"></use></svg
                     ></a>
                   </div>
                 </div>
@@ -919,7 +1160,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-ios-unsigned.ipa"
                       ><span>未签名 IPA</span><small>60.4 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=market#download"></use></svg
+                        <use href="#icon-download"></use></svg
                     ></a>
                   </div>
                 </div>
@@ -934,14 +1175,14 @@
                   data-release-asset="SHA256SUMS.txt"
                   >SHA-256 校验
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#download"></use></svg
+                    <use href="#icon-download"></use></svg
                 ></a>
                 <a
                   class="inline-link"
                   href="https://github.com/yingchuan-media/yingchuan-releases/releases"
                   >全部版本
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=market#arrow-up-right"></use></svg
+                    <use href="#icon-arrow-up-right"></use></svg
                 ></a>
               </div>
             </div>
@@ -956,14 +1197,14 @@
               href="https://github.com/yingchuan-media/yingchuan-releases/issues"
               >到 GitHub 反馈问题
               <svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=market#arrow-up-right"></use></svg
+                <use href="#icon-arrow-up-right"></use></svg
             ></a>
           </div>
           <div class="faq-list">
             <details>
               <summary>
                 安装后为什么没有内容？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#plus"></use>
+                  <use href="#icon-plus"></use>
                 </svg>
               </summary>
               <p>
@@ -977,7 +1218,7 @@
             <details>
               <summary>
                 在客户端哪里打开市场？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#plus"></use>
+                  <use href="#icon-plus"></use>
                 </svg>
               </summary>
               <p>
@@ -988,7 +1229,7 @@
             <details>
               <summary>
                 没有服务器也能用吗？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#plus"></use>
+                  <use href="#icon-plus"></use>
                 </svg>
               </summary>
               <p>
@@ -999,7 +1240,7 @@
             <details>
               <summary>
                 换设备后如何接着看？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#plus"></use>
+                  <use href="#icon-plus"></use>
                 </svg>
               </summary>
               <p>
@@ -1011,7 +1252,7 @@
             <details>
               <summary>
                 插件提示版本过低怎么办？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#plus"></use>
+                  <use href="#icon-plus"></use>
                 </svg>
               </summary>
               <p>
@@ -1028,7 +1269,7 @@
                   width="24"
                   height="24"
                 >
-                  <use href="assets/icons.svg?v=market#plus"></use>
+                  <use href="#icon-plus"></use>
                 </svg>
               </summary>
               <p>
@@ -1043,7 +1284,7 @@
             <details>
               <summary>
                 哪些设备可以增强画质？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#plus"></use>
+                  <use href="#icon-plus"></use>
                 </svg>
               </summary>
               <p>
@@ -1054,7 +1295,7 @@
             <details>
               <summary>
                 下载离线内容需要登录吗？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#plus"></use>
+                  <use href="#icon-plus"></use>
                 </svg>
               </summary>
               <p>
@@ -1069,8 +1310,8 @@
         <div class="wrap">
           <div class="footer-primary">
             <a href="#main" class="wordmark" aria-label="返回映川首页"
-              ><img src="assets/mark.svg" width="37" height="37" alt="" /><span>映川</span
-              ><span class="wordmark-en">YingChuan</span></a
+              ><svg width="37" height="37" aria-hidden="true"><use href="#icon-mark"></use></svg
+              ><span>映川</span><span class="wordmark-en">YingChuan</span></a
             >
             <div class="footer-links">
               <a href="https://github.com/yingchuan-media/yingchuan-releases">GitHub</a>
@@ -1078,7 +1319,7 @@
               <a href="https://github.com/yingchuan-media/yingchuan-releases/issues">问题反馈</a>
               <a href="#main" aria-label="回到顶部"
                 ><svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=market#arrow-up"></use></svg
+                  <use href="#icon-arrow-up"></use></svg
               ></a>
             </div>
           </div>

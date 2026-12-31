@@ -12,9 +12,16 @@ test("The homepage has no opening overlay, replay control or startup scripts", (
   assert.doesNotMatch(html, /id="startup"|data-replay-startup|src="startup(?:-timing)?\.js/);
 });
 
-function beforePaint({ value, hash = "", type = "navigate", state = { visit: 1 } } = {}) {
+function beforePaint({
+  value,
+  hash = "",
+  type = "navigate",
+  state = { visit: 1 },
+  legacy = false,
+} = {}) {
   const dataset = { theme: "system" };
   const location = new URL("https://yingchuan.test/?from=share" + hash);
+  location.replace = (url) => (location.href = new URL(url, location));
   const history = {
     state,
     scrollRestoration: "auto",
@@ -29,7 +36,10 @@ function beforePaint({ value, hash = "", type = "navigate", state = { visit: 1 }
   runInNewContext(read("theme.js"), {
     document: { documentElement: { dataset } },
     localStorage: { getItem: (key) => (key === "yingchuan-site-theme" ? value : null) },
-    performance: { getEntriesByType: () => [{ type }] },
+    performance: {
+      getEntriesByType: () => (legacy ? [] : [{ type }]),
+      navigation: { type: type === "back_forward" ? 2 : 0 },
+    },
     requestAnimationFrame: (callback) => callback(),
     window,
     location,
@@ -50,9 +60,10 @@ test("The theme menu matches saved preferences and falls back to the system", ()
   }
 });
 
-test("Opening or refreshing the showcase starts at the hero without stealing in-page navigation", () => {
+test("Opening or refreshing the showcase or download URL starts at the hero", () => {
+  assert.doesNotMatch(html, /\bautofocus\b/);
   for (const type of ["navigate", "reload"]) {
-    for (const hash of ["", "#features"]) {
+    for (const hash of ["", "#features", "#download"]) {
       const { location, history, window } = beforePaint({ type, hash });
       assert.equal(location.hash, "");
       assert.equal(location.search, "?from=share");
@@ -60,14 +71,14 @@ test("Opening or refreshing the showcase starts at the hero without stealing in-
       assert.equal(history.scrollRestoration, "manual");
       window.dispatchEvent(new Event("pageshow"));
       assert.equal(history.scrollRestoration, "auto");
-      location.hash = "#features";
+      location.hash = hash || "#download";
       window.dispatchEvent(new Event("hashchange"));
-      assert.equal(location.hash, "#features");
+      assert.equal(location.hash, hash || "#download");
       window.dispatchEvent(new Event("pagehide"));
       assert.equal(history.scrollRestoration, "manual");
     }
   }
-  for (const hash of ["#experience", "#market", "#download", "#faq"]) {
+  for (const hash of ["#experience", "#market", "#faq"]) {
     const { location, history, window } = beforePaint({ hash });
     window.dispatchEvent(new Event("pagehide"));
     assert.equal(location.hash, hash);
@@ -75,8 +86,41 @@ test("Opening or refreshing the showcase starts at the hero without stealing in-
   }
 });
 
+test("The 404 download action waits for the tabs, then becomes an ordinary in-page link", () => {
+  assert.match(read("404.html"), /href="\/#install">下载映川/);
+  assert.match(html, /<section [^>]*id="download"[^>]*>\s*<div class="wrap" id="install">/);
+  const { location, window } = beforePaint({ hash: "#install" });
+  assert.equal(location.hash, "");
+  window.dispatchEvent(new Event("DOMContentLoaded"));
+  assert.equal(location.hash, "#download");
+  assert.equal(location.search, "?from=share");
+
+  const moved = beforePaint({ hash: "#install" });
+  moved.window.scrollY = 290;
+  moved.window.dispatchEvent(new Event("DOMContentLoaded"));
+  assert.equal(moved.location.hash, "");
+  const clicked = beforePaint({ hash: "#install" });
+  clicked.location.hash = "#market";
+  clicked.window.dispatchEvent(new Event("DOMContentLoaded"));
+  assert.equal(clicked.location.hash, "#market");
+});
+
+test("Safari without navigation timing entries can still go back to the download section", () => {
+  for (const type of ["navigate", "reload", "back_forward"]) {
+    const { location, window } = beforePaint({
+      type,
+      legacy: true,
+      hash: "#download",
+      state: { returnY: 2180 },
+    });
+    window.dispatchEvent(new Event("pageshow"));
+    assert.equal(location.hash, type === "back_forward" ? "#download" : "");
+    assert.equal(window.scrollY, type === "back_forward" ? 2180 : 0);
+  }
+});
+
 test("Only Back and Forward restore a previous reading position", () => {
-  for (const hash of ["", "#features"]) {
+  for (const hash of ["", "#features", "#download"]) {
     const page = beforePaint();
     page.location.hash = hash;
     page.window.scrollY = 1450;
@@ -229,18 +273,36 @@ test("Demo media stays on direct file links until the visitor chooses to play", 
   }
 });
 
-test("Both pages use existing local assets and icon symbols", () => {
-  const icons = read("assets/icons.svg");
+test("Controls and logos use local symbols even when external SVG requests fail", () => {
+  const icons = new Set([...html.matchAll(/<symbol id="(icon-[\w-]+)"/g)].map((m) => m[1]));
+  assert.ok(icons.size > 0);
+  for (const [, url] of html.matchAll(/<use href="([^"]+)"/g)) {
+    assert.ok(url.startsWith("#") && icons.has(url.slice(1)), url);
+  }
+  for (const name of [
+    "mark",
+    "download",
+    "movie",
+    "headphones",
+    "book-2",
+    "player-pause",
+    "volume",
+  ]) {
+    assert.ok(icons.has("icon-" + name), name);
+  }
+  assert.doesNotMatch(html, /<img[^>]+src="[^"]*\.svg/);
+  assert.doesNotMatch(read("market.js"), /icons\.svg/);
+});
+
+test("Both pages use existing local assets", () => {
   const origin = "https://yingchuan-media.github.io/";
   for (const page of [html, read("404.html")]) {
     for (const [, attr, url] of page.matchAll(/\b(href|src|poster|srcset)="([^"]+)"/g)) {
-      const { origin: host, pathname, hash } = new URL(url, origin);
+      const { origin: host, pathname } = new URL(url, origin);
       if (attr !== "href") assert.equal(host + "/", origin, url);
       if (host + "/" !== origin || pathname === "/") continue;
       const file = new URL(pathname.slice(1), root);
       assert.ok(statSync(file).size > 0, url);
-      if (pathname === "/assets/icons.svg")
-        assert.ok(icons.includes('id="' + hash.slice(1) + '"'), url);
     }
   }
 });

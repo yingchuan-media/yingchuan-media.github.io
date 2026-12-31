@@ -47,7 +47,7 @@ const brandIcons = new Map([
 function icon(name) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   const use = document.createElementNS(svg.namespaceURI, "use");
-  use.setAttribute("href", "assets/icons.svg?v=market#" + name);
+  use.setAttribute("href", "#icon-" + name);
   svg.setAttribute("class", "icon");
   svg.setAttribute("aria-hidden", "true");
   svg.append(use);

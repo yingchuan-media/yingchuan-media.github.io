@@ -62,8 +62,7 @@
     function control(button, label, icon) {
       button.title = label;
       button.setAttribute("aria-label", label);
-      const use = button.querySelector("use");
-      use.setAttribute("href", use.getAttribute("href").split("#")[0] + "#" + icon);
+      button.querySelector("use").setAttribute("href", "#icon-" + icon);
     }
 
     function render() {
