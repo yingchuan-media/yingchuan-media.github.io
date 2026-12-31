@@ -109,6 +109,10 @@
     video.addEventListener("error", () => {
       if (video.error) unavailable();
     });
+    // WebKit can finish a native loop paused just after seeking back to the first frame.
+    video.addEventListener("seeked", () => {
+      if (video.paused && video.currentTime < 0.1) update();
+    });
     video.addEventListener("playing", () => video.classList.add("ready"));
     for (const event of ["play", "pause", "volumechange"]) video.addEventListener(event, render);
     for (const sample of samples) {
