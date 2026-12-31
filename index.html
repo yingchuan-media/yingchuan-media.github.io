@@ -47,12 +47,12 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=theme" />
-    <link rel="stylesheet" href="motion.css?v=theme" />
+    <link rel="stylesheet" href="styles.css?v=panorama" />
+    <link rel="stylesheet" href="motion.css?v=panorama" />
     <script src="theme.js?v=river"></script>
-    <script defer src="site.js?v=theme"></script>
+    <script defer src="site.js?v=panorama"></script>
     <script defer src="releases.js?v=river"></script>
-    <script defer src="motion.js?v=theme"></script>
+    <script defer src="motion.js?v=panorama"></script>
   </head>
   <body>
     <a href="#main" class="skip-link">跳到正文</a>
@@ -76,7 +76,7 @@
               title="GitHub"
               class="header-tool"
               ><svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=theme#brand-github"></use></svg
+                <use href="assets/icons.svg?v=panorama#brand-github"></use></svg
             ></a>
             <div class="theme-picker" hidden>
               <button
@@ -88,38 +88,38 @@
                 aria-controls="theme-menu"
               >
                 <svg class="icon" aria-hidden="true" width="22" height="22">
-                  <use href="assets/icons.svg?v=theme#sun"></use>
+                  <use href="assets/icons.svg?v=panorama#sun"></use>
                 </svg>
                 <svg class="icon chevron" aria-hidden="true" width="14" height="14">
-                  <use href="assets/icons.svg?v=theme#chevron-down"></use>
+                  <use href="assets/icons.svg?v=panorama#chevron-down"></use>
                 </svg>
               </button>
               <div id="theme-menu" role="menu" aria-label="网站主题" hidden>
                 <button type="button" role="menuitemradio" data-value="system" tabindex="-1">
                   <svg class="icon" aria-hidden="true">
-                    <use href="assets/icons.svg?v=theme#device-desktop"></use>
+                    <use href="assets/icons.svg?v=panorama#device-desktop"></use>
                   </svg>
                   跟随系统
                   <svg class="icon check" aria-hidden="true">
-                    <use href="assets/icons.svg?v=theme#check"></use>
+                    <use href="assets/icons.svg?v=panorama#check"></use>
                   </svg>
                 </button>
                 <button type="button" role="menuitemradio" data-value="light" tabindex="-1">
                   <svg class="icon" aria-hidden="true">
-                    <use href="assets/icons.svg?v=theme#sun"></use>
+                    <use href="assets/icons.svg?v=panorama#sun"></use>
                   </svg>
                   浅色
                   <svg class="icon check" aria-hidden="true">
-                    <use href="assets/icons.svg?v=theme#check"></use>
+                    <use href="assets/icons.svg?v=panorama#check"></use>
                   </svg>
                 </button>
                 <button type="button" role="menuitemradio" data-value="dark" tabindex="-1">
                   <svg class="icon" aria-hidden="true">
-                    <use href="assets/icons.svg?v=theme#moon"></use>
+                    <use href="assets/icons.svg?v=panorama#moon"></use>
                   </svg>
                   深色
                   <svg class="icon check" aria-hidden="true">
-                    <use href="assets/icons.svg?v=theme#check"></use>
+                    <use href="assets/icons.svg?v=panorama#check"></use>
                   </svg>
                 </button>
               </div>
@@ -127,7 +127,7 @@
             <a class="header-download" href="#download"
               >下载映川
               <svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=theme#download"></use></svg
+                <use href="assets/icons.svg?v=panorama#download"></use></svg
             ></a>
             <button
               class="header-tool menu-button"
@@ -138,9 +138,9 @@
               hidden
             >
               <svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=theme#menu-2"></use></svg
+                <use href="assets/icons.svg?v=panorama#menu-2"></use></svg
               ><svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=theme#x"></use>
+                <use href="assets/icons.svg?v=panorama#x"></use>
               </svg>
             </button>
           </div>
@@ -150,18 +150,46 @@
         <section class="hero" aria-labelledby="hero-title">
           <span aria-hidden="true" class="header-edge"></span>
           <div class="landscapes" aria-hidden="true">
-            <picture class="current">
-              <source media="(max-width: 700px)" srcset="assets/river-small.webp" />
-              <img src="assets/river.webp" width="2560" height="1440" alt="" fetchpriority="high" />
+            <picture class="current" data-scene="river">
+              <source media="(max-width: 700px)" srcset="assets/river-small.webp?v=panorama" />
+              <img
+                src="assets/river.webp?v=panorama"
+                width="2560"
+                height="1440"
+                alt=""
+                fetchpriority="high"
+              />
             </picture>
-            <picture>
-              <source media="(max-width: 700px)" srcset="assets/night-small.webp" />
-              <img src="assets/night.webp" width="2240" height="1260" alt="" fetchpriority="low" />
+            <picture data-scene="night">
+              <source media="(max-width: 700px)" srcset="assets/night-small.webp?v=panorama" />
+              <img
+                src="assets/night.webp?v=panorama"
+                width="2240"
+                height="1260"
+                alt=""
+                fetchpriority="low"
+              />
             </picture>
-            <picture>
-              <source media="(max-width: 700px)" srcset="assets/autumn-small.webp" />
-              <img src="assets/autumn.webp" width="2240" height="1260" alt="" fetchpriority="low" />
+            <picture data-scene="autumn">
+              <source media="(max-width: 700px)" srcset="assets/autumn-small.webp?v=panorama" />
+              <img
+                src="assets/autumn.webp?v=panorama"
+                width="2240"
+                height="1260"
+                alt=""
+                fetchpriority="low"
+              />
             </picture>
+            <div class="scene-video">
+              <video
+                muted
+                loop
+                playsinline
+                preload="none"
+                disablepictureinpicture
+                tabindex="-1"
+              ></video>
+            </div>
           </div>
           <div class="hero-inner wrap">
             <div class="hero-copy">
@@ -174,7 +202,7 @@
               <div class="hero-actions">
                 <a href="#download" class="button" id="platform-download"
                   ><svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#download"></use></svg
+                    <use href="assets/icons.svg?v=panorama#download"></use></svg
                   ><span>下载映川</span></a
                 >
               </div>
@@ -182,37 +210,49 @@
                 ><span>v<span data-release-version>0.2.1</span></span
                 ><span class="divider"></span>全部平台与安装说明
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#arrow-up-right"></use></svg
+                  <use href="assets/icons.svg?v=panorama#arrow-up-right"></use></svg
               ></a>
             </div>
             <div class="scenes" hidden>
               <div class="scene-options" role="group" aria-label="切换首页场景">
                 <button type="button" aria-pressed="true">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#movie"></use></svg
+                    <use href="assets/icons.svg?v=panorama#movie"></use></svg
                   >观影
                 </button>
                 <button type="button" aria-pressed="false">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#headphones"></use></svg
+                    <use href="assets/icons.svg?v=panorama#headphones"></use></svg
                   >听歌
                 </button>
                 <button type="button" aria-pressed="false">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#book-2"></use></svg
+                    <use href="assets/icons.svg?v=panorama#book-2"></use></svg
                   >阅读
+                </button>
+              </div>
+              <div class="scene-playback" role="group" aria-label="背景视频">
+                <button type="button" class="scene-sound" aria-label="开启背景声音">
+                  <svg class="icon" aria-hidden="true" width="24" height="24">
+                    <use href="assets/icons.svg?v=panorama#volume-off"></use>
+                  </svg>
+                </button>
+                <button type="button" class="scene-play" aria-label="播放背景视频">
+                  <svg class="icon" aria-hidden="true" width="24" height="24">
+                    <use href="assets/icons.svg?v=panorama#player-play"></use>
+                  </svg>
                 </button>
               </div>
               <div class="scene-progress">
                 <span aria-hidden="true"><b>01</b> / 03</span>
                 <button type="button" aria-label="上一个场景">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#arrow-left"></use>
+                    <use href="assets/icons.svg?v=panorama#arrow-left"></use>
                   </svg>
                 </button>
                 <button type="button" aria-label="下一个场景">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#arrow-right"></use>
+                    <use href="assets/icons.svg?v=panorama#arrow-right"></use>
                   </svg>
                 </button>
               </div>
@@ -229,26 +269,26 @@
             <div data-tabs class="choices" aria-label="选择体验" hidden>
               <button type="button" aria-controls="film">
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#movie"></use></svg
+                  <use href="assets/icons.svg?v=panorama#movie"></use></svg
                 ><span>看<span class="measure">一段</span>短片</span
                 ><svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#arrow-right"></use>
+                  <use href="assets/icons.svg?v=panorama#arrow-right"></use>
                 </svg>
               </button>
               <button type="button" aria-controls="song">
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#headphones"></use></svg
+                  <use href="assets/icons.svg?v=panorama#headphones"></use></svg
                 ><span>听<span class="measure">一首</span>曲子</span
                 ><svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#arrow-right"></use>
+                  <use href="assets/icons.svg?v=panorama#arrow-right"></use>
                 </svg>
               </button>
               <button type="button" aria-controls="story">
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#book-2"></use></svg
+                  <use href="assets/icons.svg?v=panorama#book-2"></use></svg
                 ><span>读<span class="measure">一篇</span>小记</span
                 ><svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#arrow-right"></use>
+                  <use href="assets/icons.svg?v=panorama#arrow-right"></use>
                 </svg>
               </button>
             </div>
@@ -266,7 +306,7 @@
                   <a class="inline-link media-file" href="assets/river.mp4">打开短片</a>
                   <button type="button" aria-label="播放江上行舟" class="film-play" hidden>
                     <svg class="icon" aria-hidden="true" width="24" height="24">
-                      <use href="assets/icons.svg?v=theme#player-play"></use>
+                      <use href="assets/icons.svg?v=panorama#player-play"></use>
                     </svg>
                   </button>
                 </div>
@@ -280,7 +320,7 @@
                   <div class="record" aria-hidden="true">
                     <div class="vinyl"></div>
                     <img
-                      src="assets/night-small.webp"
+                      src="assets/night-small.webp?v=panorama"
                       width="982"
                       height="892"
                       loading="lazy"
@@ -307,19 +347,19 @@
                       <div class="sound-keys">
                         <button type="button" aria-label="后退 5 秒">
                           <svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=theme#rewind-backward-5"></use>
+                            <use href="assets/icons.svg?v=panorama#rewind-backward-5"></use>
                           </svg>
                         </button>
                         <button type="button" aria-label="播放极光来信" class="toggle-sound">
                           <svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=theme#player-play"></use></svg
+                            <use href="assets/icons.svg?v=panorama#player-play"></use></svg
                           ><svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=theme#player-pause"></use>
+                            <use href="assets/icons.svg?v=panorama#player-pause"></use>
                           </svg>
                         </button>
                         <button type="button" aria-label="前进 5 秒">
                           <svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=theme#rewind-forward-5"></use>
+                            <use href="assets/icons.svg?v=panorama#rewind-forward-5"></use>
                           </svg>
                         </button>
                       </div>
@@ -335,7 +375,7 @@
                 <div class="reading-screen">
                   <div class="book-art">
                     <img
-                      src="assets/autumn-small.webp"
+                      src="assets/autumn-small.webp?v=panorama"
                       height="892"
                       width="982"
                       loading="lazy"
@@ -348,12 +388,12 @@
                       <div class="type-controls" hidden>
                         <button aria-label="减小字号" type="button">
                           A<svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=theme#minus"></use>
+                            <use href="assets/icons.svg?v=panorama#minus"></use>
                           </svg>
                         </button>
                         <button aria-label="增大字号" type="button">
                           A<svg class="icon" aria-hidden="true" width="24" height="24">
-                            <use href="assets/icons.svg?v=theme#plus"></use>
+                            <use href="assets/icons.svg?v=panorama#plus"></use>
                           </svg>
                         </button>
                       </div>
@@ -372,12 +412,12 @@
                     <div class="page-turn" hidden>
                       <button type="button" aria-label="上一页">
                         <svg class="icon" aria-hidden="true" width="24" height="24">
-                          <use href="assets/icons.svg?v=theme#arrow-left"></use>
+                          <use href="assets/icons.svg?v=panorama#arrow-left"></use>
                         </svg></button
                       ><span>1 / 3</span
                       ><button type="button" aria-label="下一页">
                         <svg class="icon" aria-hidden="true" width="24" height="24">
-                          <use href="assets/icons.svg?v=theme#arrow-right"></use>
+                          <use href="assets/icons.svg?v=panorama#arrow-right"></use>
                         </svg>
                       </button>
                     </div>
@@ -409,13 +449,19 @@
                 </div>
               </div>
               <div class="tablet">
-                <img loading="lazy" alt="" src="assets/night-small.webp" width="982" height="892" />
+                <img
+                  loading="lazy"
+                  alt=""
+                  src="assets/night-small.webp?v=panorama"
+                  width="982"
+                  height="892"
+                />
               </div>
               <div class="phone">
                 <img
                   loading="lazy"
                   alt=""
-                  src="assets/autumn-small.webp"
+                  src="assets/autumn-small.webp?v=panorama"
                   width="982"
                   height="892"
                 />
@@ -424,7 +470,7 @@
             <div class="functions">
               <article>
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#device-tv"></use>
+                  <use href="assets/icons.svg?v=panorama#device-tv"></use>
                 </svg>
                 <div>
                   <h3>选集、续播和投屏</h3>
@@ -436,7 +482,7 @@
               </article>
               <article>
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#headphones"></use>
+                  <use href="assets/icons.svg?v=panorama#headphones"></use>
                 </svg>
                 <div>
                   <h3>听歌与读书</h3>
@@ -448,7 +494,7 @@
               </article>
               <article>
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#cloud"></use>
+                  <use href="assets/icons.svg?v=panorama#cloud"></use>
                 </svg>
                 <div>
                   <h3>连接个人媒体库</h3>
@@ -460,7 +506,7 @@
               </article>
               <article>
                 <svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#refresh"></use>
+                  <use href="assets/icons.svg?v=panorama#refresh"></use>
                 </svg>
                 <div>
                   <h3>备份与跨端同步</h3>
@@ -495,7 +541,7 @@
               href="https://github.com/yingchuan-media/yingchuan-sources/tree/v2"
               >查看 v2 站源仓库与分级说明
               <svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=theme#arrow-up-right"></use></svg
+                <use href="assets/icons.svg?v=panorama#arrow-up-right"></use></svg
             ></a>
           </div>
           <div class="subscription-box">
@@ -541,7 +587,7 @@
               <div class="copy-action">
                 <button class="button" type="button">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#copy"></use></svg
+                    <use href="assets/icons.svg?v=panorama#copy"></use></svg
                   >复制订阅地址</button
                 ><span role="status"></span>
               </div>
@@ -563,7 +609,7 @@
                   data-release-page
                   >发布说明
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#arrow-up-right"></use></svg
+                    <use href="assets/icons.svg?v=panorama#arrow-up-right"></use></svg
                 ></a>
               </p>
             </div>
@@ -571,22 +617,22 @@
               <div data-tabs class="platforms" aria-label="选择下载平台" hidden>
                 <button type="button" aria-controls="windows">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#brand-windows"></use></svg
+                    <use href="assets/icons.svg?v=panorama#brand-windows"></use></svg
                   >Windows
                 </button>
                 <button type="button" aria-controls="macos">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#brand-apple"></use></svg
+                    <use href="assets/icons.svg?v=panorama#brand-apple"></use></svg
                   >macOS
                 </button>
                 <button type="button" aria-controls="android">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#brand-android"></use></svg
+                    <use href="assets/icons.svg?v=panorama#brand-android"></use></svg
                   >Android / TV
                 </button>
                 <button type="button" aria-controls="ios">
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#device-mobile"></use></svg
+                    <use href="assets/icons.svg?v=panorama#device-mobile"></use></svg
                   >iOS / iPadOS
                 </button>
               </div>
@@ -606,7 +652,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-windows-x64-setup.exe"
                       ><span>安装版 EXE</span><small>68.7 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=theme#download"></use></svg
+                        <use href="assets/icons.svg?v=panorama#download"></use></svg
                     ></a>
                     <a
                       class="package"
@@ -614,7 +660,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/yingchuan-0.2.1-windows-x64.exe"
                       ><span>单文件便携版 EXE</span><small>96.4 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=theme#download"></use></svg
+                        <use href="assets/icons.svg?v=panorama#download"></use></svg
                     ></a>
                     <a
                       class="package"
@@ -622,7 +668,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-windows-x64.zip"
                       ><span>完整便携包 ZIP</span><small>96.2 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=theme#download"></use></svg
+                        <use href="assets/icons.svg?v=panorama#download"></use></svg
                     ></a>
                   </div>
                 </div>
@@ -641,7 +687,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-macos-arm64.dmg"
                       ><span>Apple 芯片 DMG</span><small>71.0 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=theme#download"></use></svg
+                        <use href="assets/icons.svg?v=panorama#download"></use></svg
                     ></a>
                     <a
                       class="package"
@@ -649,7 +695,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-macos-x86_64.dmg"
                       ><span>Intel 芯片 DMG</span><small>71.4 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=theme#download"></use></svg
+                        <use href="assets/icons.svg?v=panorama#download"></use></svg
                     ></a>
                   </div>
                 </div>
@@ -668,7 +714,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-android.apk"
                       ><span>Android / TV APK</span><small>63.4 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=theme#download"></use></svg
+                        <use href="assets/icons.svg?v=panorama#download"></use></svg
                     ></a>
                   </div>
                 </div>
@@ -687,7 +733,7 @@
                       href="https://github.com/yingchuan-media/yingchuan-releases/releases/download/v0.2.1/YingChuan-0.2.1-ios-unsigned.ipa"
                       ><span>未签名 IPA</span><small>60.4 MB</small
                       ><svg class="icon" aria-hidden="true" width="24" height="24">
-                        <use href="assets/icons.svg?v=theme#download"></use></svg
+                        <use href="assets/icons.svg?v=panorama#download"></use></svg
                     ></a>
                   </div>
                 </div>
@@ -702,14 +748,14 @@
                   data-release-asset="SHA256SUMS.txt"
                   >SHA-256 校验
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#download"></use></svg
+                    <use href="assets/icons.svg?v=panorama#download"></use></svg
                 ></a>
                 <a
                   class="inline-link"
                   href="https://github.com/yingchuan-media/yingchuan-releases/releases"
                   >全部版本
                   <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="assets/icons.svg?v=theme#arrow-up-right"></use></svg
+                    <use href="assets/icons.svg?v=panorama#arrow-up-right"></use></svg
                 ></a>
               </div>
             </div>
@@ -724,14 +770,14 @@
               href="https://github.com/yingchuan-media/yingchuan-releases/issues"
               >到 GitHub 反馈问题
               <svg class="icon" aria-hidden="true" width="24" height="24">
-                <use href="assets/icons.svg?v=theme#arrow-up-right"></use></svg
+                <use href="assets/icons.svg?v=panorama#arrow-up-right"></use></svg
             ></a>
           </div>
           <div class="faq-list">
             <details>
               <summary>
                 安装后为什么没有内容？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#plus"></use>
+                  <use href="assets/icons.svg?v=panorama#plus"></use>
                 </svg>
               </summary>
               <p>
@@ -743,7 +789,7 @@
             <details>
               <summary>
                 没有服务器也能用吗？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#plus"></use>
+                  <use href="assets/icons.svg?v=panorama#plus"></use>
                 </svg>
               </summary>
               <p>
@@ -754,7 +800,7 @@
             <details>
               <summary>
                 换设备后如何接着看？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#plus"></use>
+                  <use href="assets/icons.svg?v=panorama#plus"></use>
                 </svg>
               </summary>
               <p>
@@ -766,7 +812,7 @@
             <details>
               <summary>
                 插件提示版本过低怎么办？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#plus"></use>
+                  <use href="assets/icons.svg?v=panorama#plus"></use>
                 </svg>
               </summary>
               <p>
@@ -783,7 +829,7 @@
                   width="24"
                   height="24"
                 >
-                  <use href="assets/icons.svg?v=theme#plus"></use>
+                  <use href="assets/icons.svg?v=panorama#plus"></use>
                 </svg>
               </summary>
               <p>
@@ -797,7 +843,7 @@
             <details>
               <summary>
                 哪些设备可以增强画质？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#plus"></use>
+                  <use href="assets/icons.svg?v=panorama#plus"></use>
                 </svg>
               </summary>
               <p>
@@ -808,7 +854,7 @@
             <details>
               <summary>
                 下载离线内容需要登录吗？<svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#plus"></use>
+                  <use href="assets/icons.svg?v=panorama#plus"></use>
                 </svg>
               </summary>
               <p>
@@ -832,7 +878,7 @@
               <a href="https://github.com/yingchuan-media/yingchuan-releases/issues">问题反馈</a>
               <a href="#main" aria-label="回到顶部"
                 ><svg class="icon" aria-hidden="true" width="24" height="24">
-                  <use href="assets/icons.svg?v=theme#arrow-up"></use></svg
+                  <use href="assets/icons.svg?v=panorama#arrow-up"></use></svg
               ></a>
             </div>
           </div>

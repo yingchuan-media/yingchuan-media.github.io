@@ -8,24 +8,12 @@
     transform: translateY(0);
   }
 }
-@keyframes settle {
-  from {
-    transform: scale(1.045);
-  }
-  to {
-    transform: scale(1);
-  }
-}
 @keyframes rotate-record {
   to {
     transform: rotate(360deg);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .scene-switched .landscapes .current img {
-    animation: settle 4.8s var(--ease) both;
-    transform-origin: 68% 52%;
-  }
   .demo:not([hidden]),
   .platform-panel:not([hidden]),
   .visible {

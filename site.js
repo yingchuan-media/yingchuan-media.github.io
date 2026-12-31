@@ -201,8 +201,8 @@
     primary.addEventListener("click", () => document.getElementById(device + "-tab").click());
   }
 
-  const video = document.querySelector("video");
-  const audio = document.querySelector("audio");
+  const video = document.querySelector("#film video");
+  const audio = document.querySelector("#song audio");
   const play = document.querySelector(".film-play");
 
   // Some engines fetch media even with preload="none". Use the ordinary file

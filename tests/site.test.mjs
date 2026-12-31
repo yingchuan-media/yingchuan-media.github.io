@@ -53,14 +53,46 @@ test("Navigation and accessible controls point to unique elements", () => {
   }
 });
 
-test("Media stays on direct file links until the visitor chooses to play", () => {
+test("The hero has one muted inline player and named sound and playback controls", () => {
+  const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
+  const players = [...hero.matchAll(/<video\b[^>]*>/g)];
+  assert.equal(players.length, 1);
+  const [video] = players[0];
+  for (const attribute of ["muted", "loop", "playsinline"]) {
+    assert.match(video, new RegExp(`\\b${attribute}\\b`));
+  }
+  // Only the active scene should receive a video URL, after motion preferences are known.
+  assert.doesNotMatch(video, /\bsrc=/);
+  assert.match(video, /preload="none"/);
+  assert.match(hero, /class="scene-sound"\s+aria-label="开启背景声音"/);
+  assert.match(hero, /class="scene-play"\s+aria-label="播放背景视频"/);
+});
+
+test("Every scene has mobile, HD and 4K files with audio and fast-start metadata", () => {
+  const scenes = [...html.matchAll(/<picture\b[^>]*data-scene="([\w-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(scenes, ["river", "night", "autumn"]);
+  for (const scene of scenes) {
+    for (const size of ["-small", "", "-4k"]) {
+      const path = `assets/scenes/${scene}${size}.mp4`;
+      const clip = readFileSync(new URL(path, root));
+      const metadata = clip.indexOf("moov");
+      const data = clip.indexOf("mdat");
+      assert.ok(metadata > 0 && data > metadata, path);
+      const tracks = clip.subarray(metadata, data);
+      assert.ok(tracks.includes("vide") && tracks.includes("soun"), path);
+    }
+  }
+});
+
+test("Demo media stays on direct file links until the visitor chooses to play", () => {
+  const studio = html.match(/<section id="experience"[\s\S]*?<\/section>/)[0];
   for (const [tag, file] of [
     ["video", "assets/river.mp4"],
     ["audio", "assets/night.m4a"],
   ]) {
-    const markup = html.match(new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}>`))[0];
+    const markup = studio.match(new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}>`))[0];
     assert.doesNotMatch(markup, /\bsrc=|<source\b/);
-    assert.ok(html.includes(`class="inline-link media-file" href="${file}"`));
+    assert.ok(studio.includes(`class="inline-link media-file" href="${file}"`));
   }
 });
 
